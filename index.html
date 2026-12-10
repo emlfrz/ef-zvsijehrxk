@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emile Frezza — Portfolio</title>
+<meta name="claude:search" content="Portfolio multipage d'un étudiant en BUT Réseaux et Télécommunications, parcours Pilotage de projets, au style sombre et néon façon centre de supervision réseau. On y navigue entre six pages avec transitions animées, une palette de recherche Ctrl+K, une carte des compétences, un terminal interactif, un schéma réseau animé, un mini-jeu de diagnostic et une calculatrice de sous-réseaux. Ressemble à un portfolio de développeur ou un CV interactif.">
+<meta name="description" content="Emile Frezza — étudiant en BUT Réseaux & Télécommunications (parcours Pilotage de projets), à la recherche d'un stage du 15 mars au 2 juillet 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/neon.css">
+<style>
+.hero{padding-top:clamp(36px,6vw,80px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(52px,8vw,96px);margin:14px 0 6px;letter-spacing:-.03em}
+.typed{font:600 clamp(20px,2.4vw,28px)/1.3 "Space Grotesk",sans-serif;color:var(--muted);min-height:1.3em}
+.typed b{color:var(--cy);font-weight:600}
+.typed i{display:inline-block;width:3px;height:1em;background:var(--cy);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);font-size:clamp(17px,1.6vw,19px);max-width:560px;margin-top:18px}
+.lead strong{color:var(--ink)}
+.avail{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px;border-radius:12px;border:1px solid rgba(60,255,160,.35);background:rgba(60,255,160,.06);font-weight:600;font-size:15px}
+.avail span{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pul 1.6s infinite}
+@keyframes pul{50%{opacity:.35}}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.map{position:relative;aspect-ratio:1;width:100%;max-width:540px;justify-self:center}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hn{cursor:pointer}
+.hn .ring{transition:stroke-width .2s,filter .2s}
+.hn:hover .ring,.hn:focus .ring{stroke-width:3;filter:drop-shadow(0 0 10px #22e5ff)}
+.tip{position:absolute;z-index:3;width:240px;padding:12px 14px;border-radius:12px;background:var(--panel-solid);border:1px solid var(--line2);font-size:14px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;box-shadow:var(--glow)}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;color:var(--cy);font:600 12px var(--mono);margin-bottom:4px}
+.certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(30px,5vw,56px);padding-top:22px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}.map{max-width:430px}}
+
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.room{position:relative;display:grid;gap:10px;align-content:start;padding:24px;min-height:210px;text-decoration:none;color:var(--ink);overflow:hidden}
+.room:hover{border-color:var(--cy);box-shadow:var(--glow)}
+.room .n{font:13px var(--mono);color:var(--cy)}
+.room h3{font-size:24px}
+.room p{color:var(--muted);font-size:15px}
+.room svg{position:absolute;right:-10px;bottom:-14px;width:120px;height:120px;opacity:.22;color:var(--cy)}
+.room:hover svg{opacity:.5}
+
+.term{border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:rgba(3,6,14,.92);box-shadow:0 30px 80px -30px rgba(34,229,255,.4)}
+.term .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(18,26,50,.9);color:var(--muted);font:13px var(--mono)}
+.term .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.term .bar i+i{background:#febc2e}.term .bar i+i+i{background:#28c840}
+.term .bar span{margin-left:10px}
+.screen{height:440px;overflow:auto;padding:16px 18px;font:14px/1.6 var(--mono);color:#d6e2ff}
+.screen .p{color:var(--cy)}.screen .ok{color:var(--ok)}.screen .er{color:var(--red)}.screen .dim{color:var(--dim)}.screen .vi{color:#b9a2ff}
+.screen .line{white-space:pre-wrap;word-break:break-word}
+.in-row{display:flex;gap:8px}
+.in-row input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:16px;caret-color:var(--cy);padding:0}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick button{font:13px var(--mono);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 12px;min-height:40px;color:var(--muted)}
+.quick button:hover{border-color:var(--cy);color:var(--cy)}
+@media(max-width:600px){.screen{height:380px;font-size:13px}}
+</style>
+</head>
+<body data-page="accueil">
+<main>
+<section class="band hero">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">// BUT Réseaux &amp; Télécoms · parcours Pilotage de projets</p>
+      <h1>Emile <span class="glow">Frezza</span></h1>
+      <p class="typed" aria-live="polite">Je <b id="typed">pilote des projets réseau</b><i aria-hidden="true"></i></p>
+      <p class="lead">Étudiant en 3ᵉ année à l'<strong>IUT de Montbéliard</strong> (Université de Franche-Comté). Je conçois, administre et documente des infrastructures réseau, et je pilote les projets qui les mettent en place.</p>
+      <div class="avail"><span></span>Recherche un stage du 15 mars au 2 juillet 2027</div>
+      <div class="ctas">
+        <a class="btn primary" href="assets/Emile_FREZZA_CV.pdf" target="_blank" rel="noopener">↓ Mon CV</a>
+        <a class="btn" href="competences.html">Voir mes compétences</a>
+        <button class="btn ghost" id="openPal">Rechercher <kbd>Ctrl K</kbd></button>
+      </div>
+    </div>
+    <div class="map" id="map"><svg id="heroSvg" viewBox="0 0 420 420" role="img" aria-label="Carte de mes 5 compétences : survolez ou cliquez un nœud"></svg><div class="tip" id="tip"></div></div>
+  </div>
+  <div class="wrap certs reveal">
+    <span class="chip">CCNA Cisco</span><span class="chip">MOOC ANSSI — Cybersécurité</span><span class="chip">Certification Pix</span><span class="chip">Anglais B2</span><span class="chip">Italien B1</span><span class="chip">Permis B</span>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">// plan du site</p><h2>Cinq salles à explorer</h2><p>Chaque page montre une facette de mon profil. Passez d'une salle à l'autre avec le menu, ou tapez <kbd>Ctrl K</kbd> pour sauter directement où vous voulez.</p></div>
+    <div class="rooms" id="rooms"></div>
+  </div>
+</section>
+
+<section class="band" id="terminal">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">// emile@portfolio</p><h2>Le terminal</h2><p>Explorez mon profil en ligne de commande. Tapez <code>help</code>. La touche Tab complète la commande, ↑ ↓ rappellent l'historique, et <code>goto labo</code> change de page.</p></div>
+    <div class="term reveal">
+      <div class="bar"><i></i><i></i><i></i><span>emile@portfolio: ~</span></div>
+      <div class="screen" id="screen"><div id="out"></div><div class="in-row"><label class="p" for="cmd">emile@portfolio:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+    </div>
+    <div class="quick" id="quick"></div>
+  </div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

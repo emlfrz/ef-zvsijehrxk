@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAÉ et projets — Emile Frezza</title>
+<meta name="description" content="Les SAÉ et le stage d'Emile Frezza, avec l'analyse réflexive de sa pratique.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/neon.css">
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{position:relative;display:grid;gap:14px;align-content:start;padding:26px;text-align:left;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s,opacity .35s,filter .35s}
+.card:hover{border-color:var(--cy);box-shadow:var(--glow)}
+.card.dim{opacity:.22;filter:grayscale(1)}
+.card .meta{display:flex;justify-content:space-between;gap:10px;font:13px var(--mono);color:var(--muted)}
+.card .meta b{color:var(--cy)}
+.card h3{font-size:22px}
+.card p{color:var(--muted);font-size:15px}
+.card .cs{display:flex;gap:6px}
+.card .cs i{font:600 12px var(--mono);font-style:normal;color:var(--cy);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
+.card .more{font-weight:600;font-size:14px;color:var(--cy)}
+.card .big{position:absolute;right:16px;top:44px;font:600 72px/1 "Space Grotesk",sans-serif;color:rgba(34,229,255,.06);pointer-events:none}
+.sheet header{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.sheet h3{font-size:clamp(24px,3vw,34px);margin-top:6px}
+.sheet .lead{color:var(--muted);font-size:17px}
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:start}
+.step>b{font:600 13px var(--mono);color:var(--muted);padding-top:11px}
+.step>p{padding:10px 0}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchips a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);color:var(--cy);text-decoration:none;font-weight:600;font-size:14px}
+.nav-sae{display:flex;justify-content:space-between;gap:10px;padding-top:6px;border-top:1px solid var(--line)}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:4px}.step>b{padding-top:0}}
+
+.method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(20px,3vw,34px);margin-top:clamp(40px,6vw,72px)}
+.cyc{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
+.cyc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cn{cursor:pointer}
+.cn circle{transition:fill .2s,stroke-width .2s}
+.cn:hover circle,.cn.on circle{fill:#22e5ff}
+.cn:hover text.l,.cn.on text.l{fill:#02121a}
+.mtext{display:grid;gap:12px}
+.mtext h3{font-size:26px}
+.mtext .q{font-size:18px;color:var(--ink)}
+.mtext .h{color:var(--muted)}
+@media(max-width:860px){.method{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="projets">
+<main>
+<section class="band page-title">
+  <div class="wrap">
+    <p class="eyebrow">03 / sae &amp; projets</p>
+    <h1>L'analyse de<br><span class="glow">ma pratique</span></h1>
+    <p>Chaque fiche suit la même démarche : situation de départ, ce que j'ai fait, difficulté rencontrée, solution retenue et ce que j'en retiens, avec les preuves à l'appui.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="filters reveal" id="filters" role="group" aria-label="Filtrer par compétence"></div>
+    <div class="grid" id="grid"></div>
+
+    <div class="panel method reveal" id="methode">
+      <div class="cyc"><svg id="cyc" viewBox="0 0 400 400" role="img" aria-label="Cycle d'analyse réflexive : cliquez une étape"></svg></div>
+      <div class="mtext" id="mtext" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
+<script src="assets/data.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/projets.js"></script>
+</body>
+</html>

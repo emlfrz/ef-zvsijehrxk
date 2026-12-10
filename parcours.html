@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcours — Emile Frezza</title>
+<meta name="description" content="Formations, expériences et outils d'Emile Frezza, étudiant en BUT R&T.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/neon.css">
+<style>
+.gantt{padding:22px;margin-bottom:clamp(32px,5vw,56px)}
+.gantt .fig{position:relative;height:250px}
+.gantt svg{position:absolute;inset:0;width:100%;height:100%}
+.gb{cursor:pointer}
+.gb rect{transition:filter .2s,opacity .2s}
+.gb:hover rect,.gb.on rect{filter:drop-shadow(0 0 10px currentColor)}
+.gtip{margin-top:10px;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px;color:var(--muted)}
+.gtip b{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.tl{position:relative;display:grid;gap:16px;padding-left:36px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.fill{position:absolute;left:11px;top:8px;width:2px;height:0;background:linear-gradient(var(--cy),var(--vi));box-shadow:0 0 12px var(--cy)}
+.ev{position:relative;padding:18px 20px;display:grid;gap:6px;text-align:left;width:100%;transition:border-color .25s,box-shadow .25s}
+.ev::before{content:"";position:absolute;left:-31px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cy);box-shadow:0 0 10px var(--cy)}
+.ev.next::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 14px var(--ok)}
+.ev.hide{display:none}
+.ev.flash{border-color:var(--cy);box-shadow:var(--glow)}
+.ev .when{font:600 13px var(--mono);color:var(--cy)}
+.ev h3{font-size:19px}
+.ev .where{color:var(--muted);font-size:14px}
+.ev .type{position:absolute;right:16px;top:16px;font:11px var(--mono);color:var(--dim);text-transform:lowercase}
+.ev ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.skills{display:grid;gap:14px;position:sticky;top:90px}
+.sk{padding:18px 20px}
+.sk h3{font-size:16px;margin-bottom:10px}
+.sk .tags span{transition:box-shadow .2s,border-color .2s}
+.sk .tags span:hover{border-color:#b9a2ff;box-shadow:0 0 12px rgba(139,92,246,.5)}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.skills{position:static}}
+</style>
+</head>
+<body data-page="parcours">
+<main>
+<section class="band page-title">
+  <div class="wrap">
+    <p class="eyebrow">05 / parcours</p>
+    <h1>Du bac STI2D<br><span class="glow">au BUT R&amp;T</span></h1>
+    <p>Mes formations, mes expériences de terrain et les outils que j'utilise.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="panel gantt reveal">
+      <div class="sub" style="font:12px var(--mono);color:var(--dim);margin-bottom:8px">// mon parcours en un coup d'œil — survolez ou cliquez une barre</div>
+      <div class="fig" id="gFig"><svg id="gSvg" aria-label="Frise chronologique 2021 à 2027"></svg></div>
+      <div class="gtip" id="gTip" aria-live="polite">Survolez une barre pour voir le détail.</div>
+    </div>
+    <div class="filters reveal" id="filters" role="group" aria-label="Filtrer la frise"></div>
+    <div class="cols">
+      <div class="tl" id="tl"><div class="fill" id="fill"></div></div>
+      <div class="skills reveal" id="skills"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/parcours.js"></script>
+</body>
+</html>

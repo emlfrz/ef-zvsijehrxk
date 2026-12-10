@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labo réseau — Emile Frezza</title>
+<meta name="description" content="Atelier réseau interactif : simulateur type Packet Tracer, console Cisco IOS, Wireshark simulé, défis de diagnostic, quiz, modèle OSI et sous-réseaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/neon.css">
+<link rel="stylesheet" href="assets/labo.css">
+</head>
+<body data-page="labo">
+<main>
+<section class="band page-title">
+  <div class="wrap">
+    <p class="eyebrow">04 / labo réseau</p>
+    <h1>L'atelier réseau,<br><span class="glow">à manipuler</span></h1>
+    <p>Sept outils pour montrer ce que je sais faire : construire et dépanner un réseau, configurer du Cisco, lire une capture Wireshark, et quelques défis pour vous tester aussi.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:clamp(28px,4vw,48px)">
+  <div class="wrap bench">
+    <nav class="rail" id="rail" role="tablist" aria-label="Outils du labo"></nav>
+    <div class="deck">
+
+<!-- =============== MES INFRAS =============== -->
+<div class="tool" id="t-infras" role="tabpanel">
+  <div class="thead"><p class="eyebrow">// mes infras</p><h2>Mes infrastructures de SAÉ</h2><p>Cliquez une machine pour voir son rôle. En cyan plein : les machines dont je me suis chargé. Lancez un ping pour suivre le paquet.</p></div>
+  <div class="bar" id="scen" role="group" aria-label="Choisir l'infrastructure"></div>
+  <div class="lab">
+    <div class="stage" id="tStage"><svg id="tSvg" aria-label="Schéma réseau"></svg><span class="cap" id="tCap"></span></div>
+    <div class="side">
+      <div class="panel info" id="tInfo"></div>
+      <div><div class="bar" style="margin-bottom:8px"><button class="btn primary" id="pingBtn">Simuler un ping</button><button class="btn ghost" id="trafBtn" aria-pressed="true">Pause trafic</button></div>
+      <pre class="log" id="tLog" aria-live="polite">$ en attente…</pre></div>
+    </div>
+  </div>
+</div>
+
+<!-- =============== SIMULATEUR =============== -->
+<div class="tool" id="t-sim" role="tabpanel" hidden>
+  <div class="thead"><p class="eyebrow">// simulateur</p><h2>Construisez votre réseau</h2><p>Ajoutez des équipements, câblez-les, configurez les adresses IP puis testez le ping. Le routage est vraiment calculé : sous-réseau, passerelle, routes statiques.</p></div>
+  <div class="simbar">
+    <div class="grp" role="group" aria-label="Ajouter un équipement">
+      <button class="tool-btn" data-add="pc" title="Ajouter un PC"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H4zM9 19h6M12 15v4"/></svg>PC</button>
+      <button class="tool-btn" data-add="server" title="Ajouter un serveur"><svg viewBox="0 0 24 24"><path d="M5 4h14v6H5zM5 14h14v6H5zM8 7h.01M8 17h.01"/></svg>Serveur</button>
+      <button class="tool-btn" data-add="switch" title="Ajouter un switch"><svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>Switch</button>
+      <button class="tool-btn" data-add="router" title="Ajouter un routeur"><svg viewBox="0 0 24 24"><path d="M12 4v6m0 4v6M4 12h6m4 0h6M9.5 6.5 12 4l2.5 2.5M9.5 17.5 12 20l2.5-2.5"/></svg>Routeur</button>
+    </div>
+    <div class="grp" role="group" aria-label="Mode">
+      <button class="tool-btn" id="sSel" aria-pressed="true" title="Sélectionner et déplacer"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg>Déplacer</button>
+      <button class="tool-btn" id="sCable" aria-pressed="false" title="Relier deux équipements"><svg viewBox="0 0 24 24"><path d="M4 20c6 0 4-16 16-16"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Câble</button>
+      <button class="tool-btn" id="sDel" title="Supprimer la sélection (Suppr)"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Supprimer</button>
+    </div>
+    <div class="grp" role="group" aria-label="Scénarios">
+      <select id="sPreset" aria-label="Charger un scénario"><option value="">Charger un scénario…</option><option value="lan">Exemple : 2 réseaux + 1 routeur</option><option value="wan">Exemple : 2 sites + 2 routeurs</option><option value="exo">Exercice : configurez la passerelle</option><option value="vide">Plan de travail vide</option></select>
+    </div>
+  </div>
+  <div class="lab sim">
+    <div class="stage" id="sStage"><svg id="sSvg" aria-label="Plan de travail du simulateur"></svg><span class="cap" id="sCap">Mode déplacer : glissez les équipements, cliquez pour les configurer</span></div>
+    <div class="side">
+      <div class="panel info" id="sCfg"></div>
+      <div class="panel info">
+        <div class="pingrow"><label>Source<select id="pSrc"></select></label><label>Destination<input id="pDst" placeholder="IP, ex. 192.168.2.10" autocomplete="off"></label></div>
+        <button class="btn primary" id="pGo">Ping</button>
+        <pre class="log" id="sLog" aria-live="polite">$ prêt</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============== CLI =============== -->
+<div class="tool" id="t-cli" role="tabpanel" hidden>
+  <div class="thead"><p class="eyebrow">// console cisco</p><h2>Console Cisco IOS</h2><p>Une console simulée d'un routeur et d'un switch. Les abréviations marchent (<code>conf t</code>, <code>sh ip int br</code>), <code>?</code> affiche l'aide, Tab complète. Réussissez les missions à droite.</p></div>
+  <div class="bar" id="cliDev" role="group" aria-label="Équipement"></div>
+  <div class="lab cli">
+    <div class="ios" id="ios"><div id="iosOut"></div><div class="in-row"><label class="p" for="iosIn" id="iosPrompt">R1&gt;</label><input id="iosIn" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+    <div class="panel info missions"><div class="mhead"><p class="eyebrow">// missions</p><b id="mProg">0/0</b></div><div class="meter"><span id="mBar"></span></div><ol id="mList"></ol><button class="btn ghost" id="cliReset">↺ Réinitialiser</button></div>
+  </div>
+</div>
+
+<!-- =============== WIRESHARK =============== -->
+<div class="tool" id="t-wire" role="tabpanel" hidden>
+  <div class="thead"><p class="eyebrow">// analyse de trames</p><h2>Wireshark simulé</h2><p>La capture d'un poste qui ouvre une page web : ARP, DNS, poignée de main TCP, HTTP, puis un ping. Cliquez une trame pour voir ses en-têtes couche par couche, et un champ pour surligner ses octets.</p></div>
+  <div class="wbar">
+    <button class="btn primary" id="wCap">▶ Lancer la capture</button>
+    <div class="wfilter"><span>Filtre</span><input id="wFilter" placeholder="ex. dns, tcp, http, arp, icmp, ip.addr==192.168.10.1" autocomplete="off" spellcheck="false"></div>
+    <div class="presets" id="wQuick"></div>
+  </div>
+  <div class="ws">
+    <div class="scroll wlist"><table id="wTable"><thead><tr><th>N°</th><th>Temps</th><th>Source</th><th>Destination</th><th>Protocole</th><th>Long.</th><th>Info</th></tr></thead><tbody></tbody></table></div>
+    <div class="wdet">
+      <div class="panel wtree" id="wTree"></div>
+      <div class="panel whex" id="wHex"></div>
+    </div>
+    <div class="panel wflow"><div class="sub">// diagramme des échanges (trames filtrées)</div><div class="fig" id="wFlowFig"><svg id="wFlow" aria-label="Diagramme de séquence"></svg></div></div>
+  </div>
+</div>
+
+<!-- =============== DÉFIS =============== -->
+<div class="tool" id="t-defis" role="tabpanel" hidden>
+  <div class="thead"><p class="eyebrow">// défis</p><h2>À vous de jouer</h2><p>Quatre défis pour tester vos réflexes réseau. Les records sont gardés dans votre navigateur.</p></div>
+  <div class="bar" id="dTabs" role="tablist" aria-label="Défis"></div>
+
+  <div class="dpane" id="d-panne">
+    <div class="hud"><div><span>manche</span><b id="gRound">1/3</b></div><div><span>vies</span><b id="gLives">3</b></div><div><span>pings</span><b id="gPings">0</b></div><div><span>score</span><b class="cy" id="gScore">0</b></div></div>
+    <div class="bar" role="group" aria-label="Mode de jeu"><button class="chip" id="mPing" aria-pressed="true">⌁ Mode ping</button><button class="chip" id="mFix" aria-pressed="false">✚ Mode réparation</button><button class="chip" id="gNew">↺ Nouvelle partie</button><span class="chip" id="gBest" style="margin-left:auto">Record : —</span></div>
+    <div class="lab">
+      <div class="stage" id="gStage"><svg id="gSvg" aria-label="Réseau du mini-jeu"></svg><span class="cap" id="gCap">Mode ping : cliquez une machine</span>
+        <div class="over on" id="gOver"><div><h3 id="oTitle">Trouvez le câble coupé</h3><p id="oText">Pingez depuis le PC admin, repérez ce qui ne répond plus, puis réparez le bon lien.</p><button class="btn primary" id="oBtn">Commencer</button></div></div>
+      </div>
+      <pre class="log" id="gLog" aria-live="polite" style="max-height:none"></pre>
+    </div>
+  </div>
+
+  <div class="dpane" id="d-ticket" hidden>
+    <div class="hud"><div><span>ticket</span><b id="kNum">1/5</b></div><div><span>actions</span><b id="kAct">0</b></div><div><span>résolus</span><b id="kOk">0</b></div><div><span>score</span><b class="cy" id="kScore">0</b></div></div>
+    <div class="tk">
+      <div class="panel tkcard" id="kCard"></div>
+      <div class="tkwork">
+        <div class="panel info"><p class="eyebrow">// outils de diagnostic</p><div class="presets" id="kTools"></div></div>
+        <pre class="log" id="kLog" aria-live="polite"></pre>
+        <div class="panel info"><p class="eyebrow">// votre diagnostic</p><div class="kfix" id="kFix"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dpane" id="d-subq" hidden>
+    <div class="hud"><div><span>temps</span><b id="qTime">60</b></div><div><span>bonnes réponses</span><b id="qOk">0</b></div><div><span>série</span><b id="qStreak">0</b></div><div><span>record</span><b class="cy" id="qBest">—</b></div></div>
+    <div class="panel qbox" id="qBox"></div>
+  </div>
+
+  <div class="dpane" id="d-quiz" hidden>
+    <div class="panel qbox" id="zBox"></div>
+  </div>
+</div>
+
+<!-- =============== OSI =============== -->
+<div class="tool" id="t-osi" role="tabpanel" hidden>
+  <div class="thead"><p class="eyebrow">// modèle osi</p><h2>Les 7 couches, et ce que j'y fais</h2><p>Cliquez une couche pour voir son rôle, ses protocoles et où je l'ai pratiquée. « Envoyer » montre l'encapsulation de bout en bout.</p></div>
+  <div class="osi">
+    <div class="panel stacks" id="stacks"><div class="stk" id="stkA"><h4>ÉMETTEUR</h4></div><div class="wire" id="wire"></div><div class="stk" id="stkB"><h4>RÉCEPTEUR</h4></div><span class="pdu" id="pdu">Données</span></div>
+    <div class="panel osi-info" id="osiInfo"></div>
+  </div>
+</div>
+
+<!-- =============== SOUS-RÉSEAUX =============== -->
+<div class="tool" id="t-subnet" role="tabpanel" hidden>
+  <div class="thead"><p class="eyebrow">// sous-réseaux</p><h2>Calculatrice de sous-réseaux</h2><p>Saisissez une adresse IPv4 et faites glisser le masque : les bits réseau (cyan) et hôte (violet) se déplacent en direct. Le découpage VLSM répartit un bloc entre plusieurs besoins.</p></div>
+  <div class="sub-grid">
+    <div class="panel calc">
+      <div class="field"><label for="ip">Adresse IPv4</label><input type="text" id="ip" value="192.168.10.37" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="cidr">Masque : <b id="cidrOut" style="color:var(--cy)">/24</b></label><input type="range" id="cidr" min="0" max="32" value="24"></div>
+      <div class="field"><label>Exemples</label><div class="presets" id="presets"></div></div>
+    </div>
+    <div class="panel res">
+      <div class="bits" id="bits" aria-hidden="true"></div>
+      <div class="legend"><span><i style="background:rgba(34,229,255,.5)"></i>Partie réseau</span><span><i style="background:rgba(139,92,246,.5)"></i>Partie hôte</span></div>
+      <div class="rows" id="rows" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="panel vlsm">
+    <div class="vhead"><div><p class="eyebrow">// découpage vlsm</p><h3>Répartir un bloc entre plusieurs services</h3></div>
+      <div class="field" style="min-width:200px"><label for="vBase">Bloc de départ</label><input type="text" id="vBase" value="192.168.0.0/24" autocomplete="off" spellcheck="false"></div></div>
+    <div class="vneeds" id="vNeeds"></div>
+    <button class="chip" id="vAdd">+ Ajouter un besoin</button>
+    <div class="vbar" id="vBar"></div>
+    <div class="scroll"><table class="vtab" id="vTab"></table></div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/labo-net.js"></script>
+<script src="assets/labo-sim.js"></script>
+<script src="assets/labo-cli.js"></script>
+<script src="assets/labo-wire.js"></script>
+<script src="assets/labo-defis.js"></script>
+<script src="assets/labo-tools.js"></script>
+</body>
+</html>

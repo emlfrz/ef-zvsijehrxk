@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passions — Emile Frezza</title>
+<meta name="description" content="Les passions d'Emile Frezza : sport collectif, jeux vidéo, informatique et montagne, et ce qu'elles lui apportent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/neon.css">
+<style>
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pc{position:relative;display:grid;gap:8px;align-content:end;min-height:200px;padding:20px;text-decoration:none;color:var(--ink);overflow:hidden}
+.pc:hover{border-color:var(--c);box-shadow:0 0 24px color-mix(in srgb,var(--c) 40%,transparent)}
+.pc .n{font:12px var(--mono);color:var(--c)}
+.pc h3{font-size:21px}
+.pc small{color:var(--muted);font-size:13.5px}
+.pc svg{position:absolute;right:-8px;top:-8px;width:120px;height:120px;color:var(--c);opacity:.28;transition:opacity .3s,transform .5s}
+.pc:hover svg{opacity:.6;transform:rotate(-6deg) scale(1.06)}
+@media(max-width:900px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pc{min-height:150px}}
+
+.ps{scroll-margin-top:80px}
+.ps .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.ps:nth-of-type(odd) .grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.ps:nth-of-type(odd) .txt{order:2}
+.txt{display:grid;gap:16px}
+.txt .k{font:13px var(--mono);color:var(--c)}
+.txt h2{font-size:clamp(32px,4.4vw,52px)}
+.txt h2 span{color:var(--c);text-shadow:0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
+.txt .tag{font:13px var(--mono);color:var(--muted)}
+.txt p{color:var(--muted);font-size:17px}
+.gains{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gains li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px}
+.gains li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.gl{font:12px var(--mono);color:var(--dim)}
+.scene{position:relative;padding:16px;display:grid;gap:12px}
+.scene .fig{position:relative;height:360px;border-radius:12px;overflow:hidden;background:rgba(4,7,16,.85)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scene .out{min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px;color:var(--muted)}
+.scene .out b{color:var(--ink)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat div{padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
+.stat span{display:block;font:11.5px var(--mono);color:var(--dim)}
+.stat b{font:600 20px "Space Grotesk",sans-serif}
+.rng{display:flex;align-items:center;gap:10px;flex:1 1 240px;font:13px var(--mono);color:var(--muted)}
+.rng input{flex:1;accent-color:var(--c)}
+.hit{cursor:pointer}
+@media(max-width:900px){.ps .grid,.ps:nth-of-type(odd) .grid{grid-template-columns:1fr}.ps:nth-of-type(odd) .txt{order:0}.scene .fig{height:320px}}
+</style>
+</head>
+<body data-page="passions">
+<main>
+<section class="band page-title">
+  <div class="wrap">
+    <p class="eyebrow">06 / passions</p>
+    <h1>Ce qui me fait<br><span class="glow">avancer</span></h1>
+    <p>Hors des cours et des projets, quatre passions qui m'apprennent beaucoup sur le travail en équipe, la stratégie et la préparation. Chacune a sa petite scène interactive.</p>
+  </div>
+</section>
+<section class="band" style="padding-top:clamp(28px,4vw,44px)">
+  <div class="wrap pick" id="pick"></div>
+</section>
+
+<section class="band ps" id="sport" style="--c:#3cffa0">
+  <div class="wrap grid">
+    <div class="txt reveal" data-p="sport"></div>
+    <div class="panel scene reveal">
+      <div class="ctl" id="spCtl"></div>
+      <div class="fig" id="spFig"><svg id="spSvg" aria-label="Terrain : cliquez un joueur pour voir la qualité qu'il représente"></svg></div>
+      <div class="out" id="spOut" aria-live="polite">Lancez une action, ou cliquez un joueur pour voir ce qu'il m'a appris.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band ps" id="jeux" style="--c:#8b5cf6">
+  <div class="wrap grid">
+    <div class="txt reveal" data-p="jeux"></div>
+    <div class="panel scene reveal">
+      <div class="ctl"><label class="rng" for="lat">Latence <input type="range" id="lat" min="5" max="250" value="30" step="5"><b id="latV" style="color:var(--c);min-width:62px">30 ms</b></label><button class="btn primary" id="shoot">Tirer (Espace)</button></div>
+      <div class="fig" id="jFig" tabindex="0" aria-label="Mini-jeu : tirez quand la cible est dans le viseur"><svg id="jSvg"></svg></div>
+      <div class="stat"><div><span>tirs</span><b id="jShots">0</b></div><div><span>touchés à l'écran</span><b id="jLocal">0</b></div><div><span>validés par le serveur</span><b id="jSrv" style="color:var(--c)">0</b></div></div>
+      <div class="out" id="jOut" aria-live="polite">Tirez quand la cible passe dans le viseur. Montez la latence : votre écran dit « touché », mais le serveur, qui reçoit le tir en retard, voit la cible ailleurs.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band ps" id="tech" style="--c:#22e5ff">
+  <div class="wrap grid">
+    <div class="txt reveal" data-p="tech"></div>
+    <div class="panel scene reveal">
+      <div class="gl">// exemple : mon projet de robot de veille d'annonces, pensé pour tourner sur mon VPS</div>
+      <div class="fig" id="tFig"><svg id="tSvg" aria-label="Chaîne d'automatisation : cliquez une étape"></svg></div>
+      <div class="out" id="tOut" aria-live="polite">Cliquez une étape de la chaîne pour voir ce qu'elle fait.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band ps" id="montagne" style="--c:#cfe8ff">
+  <div class="wrap grid">
+    <div class="txt reveal" data-p="montagne"></div>
+    <div class="panel scene reveal">
+      <div class="gl">// profil de randonnée illustratif — survolez ou glissez pour avancer</div>
+      <div class="fig" id="mFig" tabindex="0" aria-label="Profil de randonnée : utilisez les flèches pour avancer"><svg id="mSvg"></svg></div>
+      <div class="out" id="mOut" aria-live="polite">Avancez le long du sentier : chaque étape de la sortie ressemble à une étape de projet.</div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/passions.js"></script>
+</body>
+</html>
