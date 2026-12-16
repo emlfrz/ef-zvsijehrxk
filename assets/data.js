@@ -18,7 +18,7 @@ const COMPETENCES = [
       "En respectant les normes et réglementations techniques et environnementales en vigueur",
       "En collaborant de façon adaptée selon les publics, en français et en anglais"
     ],
-    auto: null
+    auto: "acquis"
   },
   {
     id: "c2", code: "C2", short: "Connecter",
@@ -30,7 +30,7 @@ const COMPETENCES = [
       "En s'interrogeant sur l'impact environnemental des solutions proposées",
       "En communiquant avec le client et les différents acteurs impliqués, en français et en anglais"
     ],
-    auto: null
+    auto: "en cours"
   },
   {
     id: "c3", code: "C3", short: "Développer",
@@ -42,7 +42,7 @@ const COMPETENCES = [
       "En documentant le travail réalisé en français ou en anglais",
       "En utilisant à bon escient les sources d'information, les plateformes collaboratives et les ressources numériques"
     ],
-    auto: null
+    auto: "en cours"
   },
   {
     id: "c4", code: "C4", short: "Piloter",
@@ -54,7 +54,7 @@ const COMPETENCES = [
       "En prenant en compte l'éco-responsabilité de l'entreprise",
       "En assurant une communication de qualité entre les différents protagonistes des projets"
     ],
-    auto: null
+    auto: "acquis"
   },
   {
     id: "c5", code: "C5", short: "Organiser",
@@ -67,7 +67,7 @@ const COMPETENCES = [
       "En analysant ses actions en situation professionnelle, en s'autoévaluant pour améliorer sa pratique",
       "En prenant en compte les problématiques liées aux situations de handicap et à l'accessibilité"
     ],
-    auto: null
+    auto: "acquis"
   }
 ];
 
@@ -81,54 +81,88 @@ const SAE = [
     title: "Infrastructure d'entreprise, sujet WorldSkills",
     pitch: "Monter en équipe une infrastructure réseau et systèmes complète, inspirée de l'épreuve WorldSkills, et la présenter en démonstration.",
     team: "Groupe de 5 : 2 étudiants Pilpro, 3 étudiants Cyber",
-    role: "Mise en place de la VM SUPSRV (serveur de supervision) et de la VM HQWEBSRV (serveur web).",
-    tags: ["Debian", "Supervision", "Serveur web", "Virtualisation"],
+    role: "Mise en place de deux serveurs Debian 13 : la messagerie HQMAILSRV et la supervision SUPSRV.",
+    tags: ["Debian 13", "Postfix / Dovecot", "ZFS", "Zabbix", "Active Directory"],
     comps: ["c1", "c3", "c5"],
-    analyse: { depart: null, actions: null, difficulte: null, solution: null, retiens: null },
-    preuves: []
+    analyse: {
+      depart: "Le sujet reprend une épreuve WorldSkills : monter en 6 jours toute l'infrastructure de l'entreprise fictive WSL2025 (siège, site distant et Internet). Nous étions 5 (2 Pilpro, 3 Cyber). Ma part : la messagerie HQMAILSRV et la supervision SUPSRV, à présenter en démonstration devant le jury.",
+      actions: "Sur HQMAILSRV, j'ai créé un pool ZFS en RAID-Z chiffré, déplacé les dossiers personnels dans /data/home, installé Postfix et Dovecot avec SMTPS et IMAPS uniquement, les groupes de diffusion all@ et admin@, le blocage des pièces jointes .zip et le webmail Roundcube en HTTPS, puis relié les comptes à l'Active Directory avec sssd. Sur SUPSRV, j'ai installé Zabbix 7.4, accessible depuis le poste MGMTCLT, avec des alertes envoyées par mail au groupe IT via mon serveur de messagerie.",
+      difficulte: "Mes serveurs dépendaient de machines tenues par d'autres membres (Active Directory, autorité de certification, routage entre VLAN), qui n'étaient pas prêtes en même temps. En plus, les VM n'avaient pas d'accès à Internet pour installer les paquets.",
+      solution: "J'ai découpé le travail en phases : d'abord tout ce qui ne dépendait que de moi (ZFS, messagerie avec un certificat temporaire, Zabbix), puis l'intégration à l'AD dès qu'elle a été prête. J'ai ajouté une carte réseau temporaire pour installer les paquets avant de basculer sur l'adressage définitif, et j'ai pris un instantané de la VM avant chaque étape risquée. J'ai validé la chaîne de bout en bout : une alerte Zabbix arrive bien par mail dans Roundcube.",
+      retiens: "Dans un projet où tout dépend de tout, il faut repérer dès le départ ce qui bloque quoi et le mettre dans le planning. Tester chaque brique dès qu'elle est installée et garder des instantanés m'a fait gagner beaucoup de temps. La démonstration s'est bien passée."
+    },
+    preuves: [
+      { label: "Schéma de mes deux serveurs", href: "assets/preuves/sae501-schema.png" }
+    ]
   },
   {
-    id: "sae502", code: "SAÉ 502", date: "Automne 2026",
+    id: "sae502", code: "SAÉ 502", date: "Octobre 2026",
     title: "Piloter un projet informatique : l'informatisation d'une clinique",
     pitch: "Concevoir et déployer le système d'information d'une clinique de campagne, du chiffrage du matériel jusqu'aux serveurs.",
-    team: "Projet de groupe",
+    team: "Groupe de 5 : Pilpro, Cyber et IOM",
     role: "Supervision Zabbix (Debian 12 sur Proxmox), serveur DPI (dossier patient, PHP/MariaDB), serveur GAP, analyse des coûts (neuf, reconditionné ou location) et pilotage du projet.",
     tags: ["Proxmox VE", "Zabbix", "Debian 12", "PHP / MariaDB", "Chiffrage"],
     comps: ["c1", "c4", "c5"],
-    analyse: { depart: null, actions: null, difficulte: null, solution: null, retiens: null },
-    preuves: []
+    analyse: {
+      depart: "Informatiser une clinique de campagne en équipe de 5, avec une méthode agile : cahier des charges, architecture sécurisée qui sépare les données administratives et médicales, démonstrateur et présentation finale. En plus du pilotage, je devais livrer la supervision, les applications DPI et GAP et l'analyse des coûts.",
+      actions: "J'ai monté la supervision Zabbix 7.0 sur Debian 12 dans Proxmox (agents, découverte automatique, modèles MariaDB et Apache, tags et tableau de bord). J'ai développé le DPI en PHP / MariaDB servi en HTTPS, avec des rôles (médecin, infirmier, aide-soignant, direction), une protection CSRF, des requêtes préparées, un verrouillage après 5 échecs et un journal des accès. Le GAP gère 30 lits sans double occupation et une facturation au tarif figé à l'admission. J'ai comparé achat neuf, reconditionné et location, et rédigé mes parties du dossier de conception.",
+      difficulte: "En relisant l'architecture du groupe, j'ai relevé des écarts avec le cahier des charges : tous les serveurs étaient dans un seul VLAN alors que les données médicales devaient être isolées, et le cluster Proxmox à 2 nœuds n'avait pas de quorum. Le tout en 3 jours.",
+      solution: "J'ai présenté ces points à l'équipe comme des sujets à trancher ensemble, plutôt que de modifier seul le travail des autres. De mon côté, j'ai séparé le DPI et le GAP dans deux bases distinctes, reliées uniquement par le numéro de patient, pour qu'aucune donnée médicale ne se retrouve dans la partie administrative.",
+      retiens: "Comparer l'architecture au cahier des charges dès le début évite de découvrir les écarts à la fin. J'ai aussi appris à documenter honnêtement ce qui est réalisé : la liaison DPI–GAP prévue par API est restée une saisie manuelle, et le dossier le dit. Côté coûts, le reconditionné devient le plus rentable au-delà d'environ 8,5 mois."
+    },
+    preuves: [
+      { label: "Schéma de ma partie (Zabbix, DPI, GAP)", href: "assets/preuves/sae502-schema.png" }
+    ]
   },
   {
-    id: "sae503", code: "SAÉ 503", date: "Automne 2026",
+    id: "sae503", code: "SAÉ 503", date: "Novembre → décembre 2026",
     title: "Autoconsommation solaire et smart grid",
     pitch: "Étudier un projet d'autoconsommation collective et le réseau intelligent qui pilote production et consommation.",
-    team: "Projet de groupe, parcours Pilpro",
-    role: null,
-    tags: ["Smart grid", "Énergie", "Gestion de projet"],
+    team: "Groupe Pilpro de 3, avec le parcours IOM",
+    role: "Volet commercial de l'offre freeSun : argumentaire auprès des communes et des commerces.",
+    tags: ["Smart grid", "Autoconsommation", "Commercial", "Gestion de projet"],
     comps: ["c2", "c4", "c5"],
-    analyse: { depart: null, actions: null, difficulte: null, solution: null, retiens: null },
-    preuves: []
+    analyse: {
+      depart: "Pour l'entreprise fictive freeSun, notre groupe Pilpro de 3 étudiants accompagnait une opération d'autoconsommation collective d'électricité solaire, avec le parcours IOM qui construisait la partie technique (prises connectées, MQTT, LoRa). Soutenance le 3 décembre. Je me suis occupé de la partie commerciale.",
+      actions: "J'ai construit l'argumentaire de l'offre : pourquoi consommer sur place (le surplus revendu rapporte environ 0,04 €/kWh alors qu'on l'achète environ 0,20 €/kWh), à qui s'adresser (communes, commerçants, centres de soin, familles précaires) et comment présenter le projet aux communes. Je me suis appuyé sur des opérations existantes en Bourgogne-Franche-Comté et sur le cas d'une ombrière de parking de supermarché.",
+      difficulte: "Les chiffres n'étaient pas les mêmes d'un document du groupe à l'autre (par exemple le prix du kWh partagé), et la réglementation de l'autoconsommation collective a changé pendant le projet.",
+      solution: "Nous avons fait une relecture croisée des documents pour fixer une seule valeur pour chaque chiffre, en nous appuyant sur des sources officielles à jour. J'ai centré l'argumentaire sur les économies d'autoconsommation plutôt que sur la revente, qui rapporte peu.",
+      retiens: "Un argumentaire commercial ne tient que si les chiffres sont cohérents et sourcés : un seul écart suffit à faire douter un élu. J'ai aussi vu l'intérêt de travailler avec l'équipe technique pour ne vendre que ce qui est réalisable."
+    },
+    preuves: [
+      { label: "Schéma du volet commercial", href: "assets/preuves/sae503-schema.png" }
+    ]
   },
   {
-    id: "stage-lyon", code: "Stage", date: "2026 · 2 mois",
+    id: "stage-lyon", code: "Stage", date: "Avril → juin 2026 · 2 mois",
     title: "Administrateur réseaux à la Métropole de Lyon",
-    pitch: "Stage au service Assainissement : maintenir l'infrastructure réseau et traiter les incidents des utilisateurs.",
+    pitch: "Stage au service Assainissement : sécuriser les accès, superviser les routeurs et maintenir le réseau de plus de 130 sites.",
     team: "Service Assainissement, Métropole de Lyon",
-    role: "Administration et maintenance du réseau, diagnostic et résolution d'incidents (Wireshark, ping, tracert), traitement de tickets, documentation et traçabilité des interventions.",
-    tags: ["Wireshark", "Diagnostic", "Ticketing", "Documentation"],
+    role: "Sécurisation des accès (proxy et bastion), migration vers GLPI 11, VPN IPsec, supervision Zabbix en SNMP, restructuration du site de Pierre-Bénite, tickets et dépannage.",
+    tags: ["Stormshield", "GLPI 11", "IPsec", "Zabbix / SNMP", "STP"],
     comps: ["c1", "c2", "c5"],
-    analyse: { depart: null, actions: null, difficulte: null, solution: null, retiens: null },
-    preuves: []
+    analyse: {
+      depart: "Stage de 2ᵉ année au service informatique du pôle Assainissement de la Métropole de Lyon, à partir du 13 avril 2026. Le service supervise plus de 130 sites (stations de pompage, bassins de rétention, équipements industriels), reliés en ADSL ou en fibre.",
+      actions: "J'ai mis en place une architecture proxy + bastion pour les accès d'administration : VLAN dédiés, interfaces et politique de filtrage sur le pare-feu Stormshield. J'ai migré l'inventaire de WAPT vers GLPI 11 (serveur, agents Linux, déploiement d'applications), préparé un VPN IPsec vers un site distant en 4G, enrôlé les routeurs dans Zabbix en SNMP avec un tableau de bord de 4 widgets, et encadré les prestataires pendant la restructuration du site de Pierre-Bénite. En parallèle : tickets ADSL et dépannage de postes.",
+      difficulte: "Le 7 mai, la mise en haute disponibilité de deux routeurs à Pierre-Bénite a créé une boucle de niveau 2. La tempête de broadcast a coupé tout le site : fours, supervision et automates de vannes. Autre blocage : la carte SIM 4G du site distant n'avait pas d'IP publique fixe, ce qui empêchait le tunnel IPsec direct.",
+      solution: "Nous sommes revenus immédiatement à un routeur unique, ce qui a rétabli le service, puis nous avons fait un retour d'expérience sur site et prévu de rejouer la mise en HA avec une validation préalable du STP. Pour le VPN, j'ai proposé une VM relais avec une IP publique fixe qui termine le tunnel IPsec côté Métropole.",
+      retiens: "Sur un réseau qui pilote des procédés industriels, une erreur de configuration a des conséquences physiques. On valide le STP avant d'ajouter de la redondance, on intervient dans une fenêtre de maintenance et on garde un retour arrière prêt. Un conflit de version SNMP entre Zabbix et l'application d'astreinte, qui a déclenché 130 alertes, m'a aussi appris à vérifier la compatibilité entre outils avant chaque changement en production."
+    },
+    preuves: [
+      { label: "Architecture proxy + bastion", href: "assets/preuves/stage-proxy-bastion.png" },
+      { label: "Incident : tempête de broadcast", href: "assets/preuves/stage-tempete-broadcast.png" },
+      { label: "VPN : pivot vers une VM relais", href: "assets/preuves/stage-vpn-vm-relais.png" },
+      { label: "Planning : supervision Zabbix", href: "assets/preuves/stage-planning-zabbix.png" }
+    ]
   }
 ];
 
 /* ---------- Frise du parcours ----------
    type : "formation" | "experience" | "certif" ; next:true = à venir  */
 const PARCOURS = [
-  { type: "experience", when: "15 mars → 2 juillet 2027", title: "Stage de fin de BUT — en recherche", where: "Réseaux & télécoms, région lyonnaise de préférence", next: true },
   { type: "formation", when: "2024 → 2027", title: "BUT Réseaux & Télécommunications", where: "IUT de Montbéliard, Université de Franche-Comté", items: ["Parcours Pilotage de projets de réseaux (3ᵉ année)"] },
   { type: "experience", when: "Juin → juillet 2026", title: "Ouvrier de production (CDD)", where: "Baie Plast, usine de fenêtres" },
-  { type: "experience", when: "2026 · 2 mois", title: "Stagiaire administrateur réseaux", where: "Métropole de Lyon, service Assainissement", items: ["Administration et maintenance de l'infrastructure réseau", "Diagnostic d'incidents avec Wireshark, ping, tracert", "Documentation et traçabilité des interventions"] },
+  { type: "experience", when: "Avril → juin 2026", title: "Stagiaire administrateur réseaux", where: "Métropole de Lyon, service Assainissement", items: ["Architecture proxy + bastion sur pare-feu Stormshield", "Migration de WAPT vers GLPI 11, VPN IPsec", "Supervision des routeurs dans Zabbix (SNMP)", "Tickets, dépannage et documentation"] },
   { type: "certif", when: "Certifications", title: "CCNA Cisco · MOOC ANSSI · Pix", where: "Réseaux, cybersécurité, compétences numériques" },
   { type: "formation", when: "2021 → 2024", title: "Baccalauréat STI2D, option SIN — mention Bien", where: "Lycée Galilée" },
   { type: "experience", when: "Avant le BUT", title: "Stage d'observation en géomètre", where: "Vinci Construction", items: ["Relevés topographiques et lecture de plans sur le terrain"] },
@@ -139,7 +173,7 @@ const PARCOURS = [
 const SKILLS = [
   { t: "Réseaux & télécoms", s: ["Cisco (routeurs, switchs)", "Packet Tracer", "GNS3", "Wireshark", "Fibre FTTH / FTTO", "Cuivre, ADSL / VDSL", "Génie civil télécom"] },
   { t: "Systèmes & virtualisation", s: ["Linux Debian", "Windows 10 / 11", "Windows Server", "Proxmox VE", "VirtualBox", "Zabbix"] },
-  { t: "Développement & cyber", s: ["Python", "HTML / CSS / JavaScript", "PHP / MariaDB", "Sensibilisation ANSSI"] },
+  { t: "Développement", s: ["Python", "HTML / CSS / JavaScript", "PHP / MariaDB", "Sensibilisation ANSSI"] },
   { t: "Gestion de projet", s: ["Planification et suivi", "Chiffrage et coûts", "Documentation", "Traçabilité dans un SI"] },
   { t: "Langues & centres d'intérêt", s: ["Anglais B2", "Italien B1", "Handball, football", "Nouvelles technologies", "Jeux vidéo"] }
 ];
@@ -159,14 +193,14 @@ const TOPOS = {
       { id: "pve", x: .66, y: .5, k: "server", name: "Hôte Proxmox VE", role: "Héberge toutes les machines virtuelles du projet." },
       { id: "zbx", x: .74, y: .14, k: "vm", name: "VM Zabbix", role: "Supervision : surveille les serveurs et affiche les alertes dans l'interface Zabbix.", os: "Debian 12", mine: true },
       { id: "dpi", x: .9, y: .5, k: "vm", name: "VM DPI", role: "Dossier patient informatisé, avec interface web et comptes locaux.", os: "Debian + PHP / MariaDB", mine: true },
-      { id: "gap", x: .9, y: .84, k: "vm", name: "VM GAP", role: null, os: "Debian, VM dédiée", mine: true }
+      { id: "gap", x: .9, y: .84, k: "vm", name: "VM GAP", role: "Gestion administrative des patients : 30 lits, admissions et facturation.", os: "Debian, VM dédiée", mine: true }
     ],
     links: [["net","fw"],["fw","sw"],["sw","poste"],["sw","pve"],["pve","zbx"],["pve","dpi"],["pve","gap"],["zbx","dpi",1],["zbx","gap",1]]
   },
   sae501: {
     label: "SAÉ 501 · WorldSkills",
     cap: "Schéma simplifié — à compléter avec la topologie du sujet",
-    ping: ["cli", "sw", "hyp", "web"],
+    ping: ["cli", "sw", "hyp", "mail"],
     nodes: [
       { id: "net", x: .08, y: .5, k: "cloud", name: "Internet", role: "Réseau extérieur." },
       { id: "rt", x: .27, y: .5, k: "router", name: "Routeur du siège (HQ)", role: "Routage entre le siège et l'extérieur." },
@@ -174,9 +208,9 @@ const TOPOS = {
       { id: "cli", x: .46, y: .86, k: "pc", name: "Clients HQ", role: "Postes utilisateurs du siège." },
       { id: "hyp", x: .66, y: .5, k: "server", name: "Hyperviseur", role: "Héberge les serveurs virtuels du groupe." },
       { id: "sup", x: .78, y: .18, k: "vm", name: "SUPSRV", role: "Serveur de supervision de l'infrastructure.", mine: true },
-      { id: "web", x: .9, y: .74, k: "vm", name: "HQWEBSRV", role: "Serveur web du siège.", mine: true }
+      { id: "mail", x: .9, y: .74, k: "vm", name: "HQMAILSRV", role: "Messagerie : SMTPS, IMAPS et webmail Roundcube, comptes de l'Active Directory.", mine: true }
     ],
-    links: [["net","rt"],["rt","sw"],["sw","cli"],["sw","hyp"],["hyp","sup"],["hyp","web"],["sup","web",1]]
+    links: [["net","rt"],["rt","sw"],["sw","cli"],["sw","hyp"],["hyp","sup"],["hyp","mail"],["sup","mail",1]]
   }
 };
 
@@ -184,28 +218,28 @@ const TOPOS = {
    details : tes précisions personnelles (club, poste, jeux préférés, sorties…) — null = « À compléter »  */
 const PASSIONS = [
   {
-    id: "sport", title: "Sport collectif", tag: "Handball · football", col: "#3cffa0",
+    id: "sport", title: "Sport collectif", tag: "Handball · football", col: "#178a4c",
     intro: "Sur un terrain, on gagne ensemble ou on perd ensemble. Le handball et le football m'ont appris à jouer pour l'équipe, à communiquer vite et à garder mon sang-froid quand le score se resserre.",
     gains: ["Travailler en équipe et tenir son rôle", "Communiquer vite et clairement sous pression", "Accepter la critique pour progresser"],
     details: null
   },
   {
-    id: "jeux", title: "Jeux vidéo", tag: "Solo et multijoueur", col: "#8b5cf6",
+    id: "jeux", title: "Jeux vidéo", tag: "Solo et multijoueur", col: "#6d4fd1",
     intro: "En solo, j'aime comprendre les mécaniques et chercher la meilleure stratégie. En multijoueur, tout repose sur la coordination… et sur un bon ping.",
     gains: ["Coordination et communication en équipe", "Analyse et adaptation de stratégie", "Curiosité pour la latence et les réseaux"],
-    details: null
+    details: "Mes jeux du moment : Rocket League et Valorant, en équipe, où tout se joue sur la communication et les réflexes, et ARK, un jeu de survie où l'on construit et gère ses ressources sur la durée."
   },
   {
-    id: "tech", title: "Informatique et nouvelles technologies", tag: "Réseaux · cybersécurité · automatisation", col: "#22e5ff",
-    intro: "En dehors des cours, je continue à bidouiller : un VPS à moi, des scripts Python qui automatisent des tâches répétitives, et une veille sur la cybersécurité et les nouvelles technologies.",
-    gains: ["Autonomie face à un problème technique", "Automatiser plutôt que répéter", "Veille technologique régulière"],
-    details: null
+    id: "tech", title: "Informatique et nouvelles technologies", tag: "Applications · jeux · sites web", col: "#2457d6",
+    intro: "En dehors des cours, je continue à créer : des applications, des petits jeux et des sites web. J'aime mener un projet de bout en bout, de l'idée jusqu'à la mise en ligne, et suivre les nouvelles technologies.",
+    gains: ["Mener un projet de l'idée à la mise en ligne", "Autonomie face à un problème technique", "Veille technologique régulière"],
+    details: "Ce que j'aime le plus : partir d'une idée, la découper en étapes et la voir fonctionner en vrai, comme sur l'animation ci-contre."
   },
   {
-    id: "montagne", title: "La montagne", tag: "Randonnée · grand air", col: "#cfe8ff",
-    intro: "La montagne, c'est un projet à l'échelle d'une journée : on prépare l'itinéraire, on surveille la météo, on garde un rythme tenable et on sait renoncer quand les conditions changent.",
+    id: "montagne", title: "La montagne", tag: "Randonnée sur plusieurs jours · ski", col: "#4f7396",
+    intro: "Sur plusieurs jours, une randonnée devient un vrai projet : on prépare l'itinéraire et les étapes, on gère le matériel et les réserves, on surveille la météo, on garde un rythme tenable et on sait renoncer quand les conditions changent.",
     gains: ["Préparer et anticiper les risques", "Persévérer sur la durée", "Savoir adapter le plan en cours de route"],
-    details: null
+    details: "Randonnée, parfois en itinérance sur plusieurs jours, et ski l'hiver."
   }
 ];
 
@@ -224,12 +258,12 @@ const COMP_DETAIL = {
       { t: "Concevoir un réseau", ac: ["Concevoir un réseau d'entreprise : haute disponibilité, QoS, sécurité", "Rédiger la documentation technique", "Réaliser une maquette de démonstration", "Défendre son projet", "Communiquer avec les parties prenantes", "Gérer le planning"] }
     ],
     preuves: [
-      { t: "Supervision et serveur web", d: "Mise en place des VM SUPSRV (supervision) et HQWEBSRV (web) dans une infrastructure d'entreprise inspirée de WorldSkills.", sae: "sae501" },
+      { t: "Messagerie et supervision", d: "Mise en place des serveurs HQMAILSRV (SMTPS, IMAPS, webmail, ZFS) et SUPSRV (Zabbix) dans une infrastructure d'entreprise inspirée de WorldSkills.", sae: "sae501" },
       { t: "Infrastructure virtualisée d'une clinique", d: "Supervision Zabbix sur Debian 12 et Proxmox, serveurs DPI (PHP/MariaDB) et GAP sur des VM dédiées.", sae: "sae502" },
-      { t: "Administration en entreprise", d: "Maintenance du réseau de la Métropole de Lyon, diagnostic d'incidents (Wireshark, ping, tracert), tickets et traçabilité.", sae: "stage-lyon" },
+      { t: "Administration en entreprise", d: "À la Métropole de Lyon : proxy + bastion sur Stormshield, migration vers GLPI 11, supervision des routeurs en SNMP et gestion d'un incident de tempête de broadcast.", sae: "stage-lyon" },
       { t: "Certification CCNA Cisco", d: "Routage, commutation, VLAN et adressage IP sur équipements Cisco (Packet Tracer, GNS3)." }
     ],
-    bilan: null
+    bilan: "Acquis : j'ai conçu, installé et administré des services réseau complets (messagerie sécurisée, supervision, applications web) et géré un vrai incident en entreprise. À consolider : la conception d'un réseau en haute disponibilité de bout en bout, que je n'ai encore vue qu'en partie."
   },
   c2: {
     ref: "Connecter les entreprises et les usagers", cible: 3,
@@ -241,10 +275,10 @@ const COMP_DETAIL = {
     ],
     preuves: [
       { t: "Réseaux d'accès et câblage", d: "Fibre FTTH / FTTO, cuivre, ADSL / VDSL, génie civil télécom : chambres, fourreaux et lecture de plans réseau." },
-      { t: "Diagnostic de connectivité", d: "Pendant mon stage, recherche de pannes de liaison et de connectivité des postes et équipements.", sae: "stage-lyon" },
+      { t: "Accès distants et liaisons", d: "Pendant mon stage : VPN IPsec vers un site distant en 4G (via une VM relais), liaison en fibre noire entre deux sites et tickets ADSL.", sae: "stage-lyon" },
       { t: "Smart grid et autoconsommation", d: "Projet de groupe sur l'autoconsommation collective et le réseau électrique intelligent (smart grid).", sae: "sae503" }
     ],
-    bilan: null
+    bilan: "En cours : j'ai travaillé sur des accès distants (VPN IPsec, fibre noire, ADSL) et sur les réseaux d'accès. Il me reste à démontrer le déploiement d'un accès sans fil sécurisé et d'un système de communication d'entreprise comme la ToIP."
   },
   c3: {
     ref: "Créer des outils et applications informatiques pour les R&T", cible: 3,
@@ -256,10 +290,9 @@ const COMP_DETAIL = {
     ],
     preuves: [
       { t: "Serveur DPI", d: "Dossier patient informatisé en PHP / MariaDB, avec comptes locaux, sur une VM Debian dédiée.", sae: "sae502" },
-      { t: "Robot de veille en Python", d: "Projet personnel : un script qui surveille des annonces, filtre selon mes critères et m'alerte sur Telegram, pensé pour tourner sur mon VPS." },
-      { t: "Ce portfolio", d: "Site multipage en HTML, CSS et JavaScript, publié sur GitHub Pages, avec des outils réseau interactifs." }
+      { t: "Ce portfolio", d: "Site multipage en HTML, CSS et JavaScript, avec des outils réseau interactifs." }
     ],
-    bilan: null
+    bilan: "En cours : j'ai développé des applications web sécurisées (DPI, GAP) et des applications mobiles personnelles. Il me reste à piloter un développement complet : cahier des charges, formation des utilisateurs et maintenance dans la durée."
   },
   c4: {
     ref: "Mettre en œuvre des projets techniques et réglementaires des R&T dans son activité", cible: 2,
@@ -271,9 +304,9 @@ const COMP_DETAIL = {
     preuves: [
       { t: "Pilotage d'un projet informatique", d: "Partie pilotage de la SAÉ 502 et rédaction de mes parties du dossier de conception : supervision, DPI, GAP, coûts.", sae: "sae502" },
       { t: "Équipe mixte Pilpro et Cyber", d: "Coordination dans un groupe de cinq, avec deux parcours différents, jusqu'à la démonstration.", sae: "sae501" },
-      { t: "Projet énergie", d: "Projet de groupe du parcours Pilpro sur l'autoconsommation collective.", sae: "sae503" }
+      { t: "Projet énergie", d: "Volet commercial d'un projet d'autoconsommation collective, mené avec l'équipe technique du parcours IOM.", sae: "sae503" }
     ],
-    bilan: null
+    bilan: "Acquis au niveau visé : j'ai coordonné ma partie de projets en équipe pluridisciplinaire, défendu mes choix et livré jusqu'à la démonstration. Je veux encore progresser sur la rédaction d'un cahier des charges ou d'un appel d'offres complet."
   },
   c5: {
     ref: "Gérer des activités réseaux et télécommunications en termes organisationnels, relationnels, financiers et commerciaux", cible: 2,
@@ -285,8 +318,9 @@ const COMP_DETAIL = {
     preuves: [
       { t: "Analyse des coûts", d: "Comparaison achat neuf, reconditionné ou location pour équiper la clinique de la SAÉ 502.", sae: "sae502" },
       { t: "Simulation d'entreprise Cesim", d: "Jeu de gestion en équipe sur un marché de smartphones : prix, marketing et décisions commerciales tour après tour." },
+      { t: "Argumentaire commercial", d: "Présentation de l'offre freeSun aux communes et aux commerces, avec des chiffres cohérents et sourcés.", sae: "sae503" },
       { t: "Relation avec les usagers", d: "Traitement des demandes des agents pendant mon stage, avec documentation et traçabilité des interventions.", sae: "stage-lyon" }
     ],
-    bilan: null
+    bilan: "Acquis au niveau visé : j'ai chiffré des solutions (neuf, reconditionné, location), porté un argumentaire commercial et suivi mes tâches avec une méthode agile. À renforcer : la prise en compte de l'accessibilité et du handicap dans mes projets."
   }
 };

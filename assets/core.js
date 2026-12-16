@@ -23,7 +23,7 @@ document.body.insertAdjacentHTML("afterbegin", `
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="wipe" id="wipe" aria-hidden="true"><span>connexion…</span></div>
 <header class="nav" id="nav"><div class="in">
-  <a class="brand" href="index.html" aria-label="Emile Frezza, accueil"><b>EF</b><span><strong>Emile Frezza</strong><small><i></i>BUT R&amp;T · stage 2027</small></span></a>
+  <a class="brand" href="index.html" aria-label="Emile Frezza, accueil"><b>EF</b><span><strong>Emile Frezza</strong><small><i></i>BUT R&amp;T · 3ᵉ année</small></span></a>
   <nav class="links" aria-label="Pages"><span class="ind" id="ind" aria-hidden="true"></span>${PAGES.filter(p => p.id !== "accueil").map(p => `<a href="${p.href}"${p.id === cur ? ' aria-current="page"' : ""}>${p.label}</a>`).join("")}</nav>
   <div class="acts">
     <button class="kbtn" id="palBtn" aria-label="Rechercher (Ctrl+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>Ctrl K</kbd></button>
@@ -113,21 +113,20 @@ function drawBg() {
   }
   for (let a = 0; a < pts.length; a++) for (let b = a + 1; b < pts.length; b++) {
     const d = Math.hypot(pts[a].x - pts[b].x, pts[a].y - pts[b].y);
-    if (d < 130) { ctx.strokeStyle = `rgba(34,229,255,${(1 - d / 130) * .16})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke(); }
+    if (d < 130) { ctx.strokeStyle = `rgba(36,87,214,${(1 - d / 130) * .16})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke(); }
   }
   for (const p of pts) {
     const d = Math.hypot(mouse.x - p.x, mouse.y - p.y);
-    ctx.fillStyle = d < 180 ? "rgba(34,229,255,.9)" : "rgba(139,160,255,.45)";
+    ctx.fillStyle = d < 180 ? "rgba(36,87,214,.9)" : "rgba(36,87,214,.45)";
     ctx.beginPath(); ctx.arc(p.x, p.y, d < 180 ? 2 : 1.4, 0, 7); ctx.fill();
   }
 }
 function loopBg() { if (!document.hidden) drawBg(); requestAnimationFrame(loopBg); }
-sizeBg(); addEventListener("resize", sizeBg);
-if (!reduce) requestAnimationFrame(loopBg);
+/* fond animé désactivé dans le thème clair */
 addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
 
 /* ---- Curseur personnalisé ---- */
-if (fine && !reduce) {
+if (false) {
   document.body.classList.add("has-cur");
   document.body.insertAdjacentHTML("beforeend", '<div class="cur" aria-hidden="true"></div><div class="cur-ring" aria-hidden="true"></div>');
   const dot = $(".cur"), ring = $(".cur-ring");
