@@ -6,7 +6,7 @@
 <title>Labo réseau — Emile Frezza</title>
 <meta name="description" content="Atelier réseau interactif : simulateur type Packet Tracer, console Cisco IOS, Wireshark simulé, défis de diagnostic, quiz, modèle OSI et sous-réseaux.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/neon.css">
 <link rel="stylesheet" href="assets/labo.css">
 </head>
@@ -27,7 +27,7 @@
 
 <!-- =============== MES INFRAS =============== -->
 <div class="tool" id="t-infras" role="tabpanel">
-  <div class="thead"><p class="eyebrow">// mes infras</p><h2>Mes infrastructures de SAÉ</h2><p>Cliquez une machine pour voir son rôle. En cyan plein : les machines dont je me suis chargé. Lancez un ping pour suivre le paquet.</p></div>
+  <div class="thead"><p class="eyebrow">// mes infras</p><h2>Mes infrastructures de SAÉ</h2><p>Cliquez une machine pour voir son rôle. En bleu plein : les machines dont je me suis chargé. Lancez un ping pour suivre le paquet.</p></div>
   <div class="bar" id="scen" role="group" aria-label="Choisir l'infrastructure"></div>
   <div class="lab">
     <div class="stage" id="tStage"><svg id="tSvg" aria-label="Schéma réseau"></svg><span class="cap" id="tCap"></span></div>
@@ -148,7 +148,7 @@
 
 <!-- =============== SOUS-RÉSEAUX =============== -->
 <div class="tool" id="t-subnet" role="tabpanel" hidden>
-  <div class="thead"><p class="eyebrow">// sous-réseaux</p><h2>Calculatrice de sous-réseaux</h2><p>Saisissez une adresse IPv4 et faites glisser le masque : les bits réseau (cyan) et hôte (violet) se déplacent en direct. Le découpage VLSM répartit un bloc entre plusieurs besoins.</p></div>
+  <div class="thead"><p class="eyebrow">// sous-réseaux</p><h2>Calculatrice de sous-réseaux</h2><p>Saisissez une adresse IPv4 et faites glisser le masque : les bits réseau (bleu) et hôte (violet) se déplacent en direct. Le découpage VLSM répartit un bloc entre plusieurs besoins.</p></div>
   <div class="sub-grid">
     <div class="panel calc">
       <div class="field"><label for="ip">Adresse IPv4</label><input type="text" id="ip" value="192.168.10.37" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
@@ -157,7 +157,7 @@
     </div>
     <div class="panel res">
       <div class="bits" id="bits" aria-hidden="true"></div>
-      <div class="legend"><span><i style="background:rgba(34,229,255,.5)"></i>Partie réseau</span><span><i style="background:rgba(139,92,246,.5)"></i>Partie hôte</span></div>
+      <div class="legend"><span><i style="background:rgba(36,87,214,.5)"></i>Partie réseau</span><span><i style="background:rgba(109,79,209,.5)"></i>Partie hôte</span></div>
       <div class="rows" id="rows" aria-live="polite"></div>
     </div>
   </div>

@@ -6,7 +6,7 @@
 <title>SAÉ et projets — Emile Frezza</title>
 <meta name="description" content="Les SAÉ et le stage d'Emile Frezza, avec l'analyse réflexive de sa pratique.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/neon.css">
 <style>
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
@@ -21,7 +21,7 @@
 .card .cs{display:flex;gap:6px}
 .card .cs i{font:600 12px var(--mono);font-style:normal;color:var(--cy);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
 .card .more{font-weight:600;font-size:14px;color:var(--cy)}
-.card .big{position:absolute;right:16px;top:44px;font:600 72px/1 "Space Grotesk",sans-serif;color:rgba(34,229,255,.06);pointer-events:none}
+.card .big{position:absolute;right:16px;top:44px;font:600 72px/1 Inter,sans-serif;color:rgba(36,87,214,.06);pointer-events:none}
 .sheet header{display:flex;justify-content:space-between;align-items:start;gap:16px}
 .sheet h3{font-size:clamp(24px,3vw,34px);margin-top:6px}
 .sheet .lead{color:var(--muted);font-size:17px}
@@ -39,13 +39,25 @@
 .cyc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cn{cursor:pointer}
 .cn circle{transition:fill .2s,stroke-width .2s}
-.cn:hover circle,.cn.on circle{fill:#22e5ff}
-.cn:hover text.l,.cn.on text.l{fill:#02121a}
+.cn:hover circle,.cn.on circle{fill:#2457d6}
+.cn:hover text.l,.cn.on text.l{fill:#ffffff}
 .mtext{display:grid;gap:12px}
 .mtext h3{font-size:26px}
 .mtext .q{font-size:18px;color:var(--ink)}
 .mtext .h{color:var(--muted)}
 @media(max-width:860px){.method{grid-template-columns:1fr}}
+.status{justify-self:start;align-self:start;font:600 12px var(--mono);padding:3px 9px;border-radius:999px;background:rgba(23,138,76,.1);color:var(--ok);border:1px solid rgba(23,138,76,.25)}
+.proofs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.proof{display:grid;gap:6px;padding:6px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;transition:border-color .2s,box-shadow .2s}
+.proof:hover{border-color:var(--cy);box-shadow:var(--glow)}
+.proof img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:6px;background:var(--bg2)}
+.proof span{font-size:13px;font-weight:600;padding:0 4px 2px}
+.lb{position:fixed;inset:0;z-index:320;display:none;place-items:center;padding:24px;background:rgba(20,28,40,.72)}
+.lb.open{display:grid;animation:fade .2s}
+.lb figure{margin:0;max-width:min(1200px,100%);display:grid;gap:10px}
+.lb img{max-width:100%;max-height:80vh;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(16,24,40,.35)}
+.lb figcaption{color:#fff;font-weight:600;text-align:center}
+.lb .x-btn{position:absolute;top:16px;right:16px;background:#fff}
 </style>
 </head>
 <body data-page="projets">

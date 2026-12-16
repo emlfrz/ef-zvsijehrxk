@@ -6,18 +6,18 @@
 <title>Compétences — Emile Frezza</title>
 <meta name="description" content="Les 5 compétences du BUT R&T parcours Pilotage de projets de réseaux, leurs critères qualité et les SAÉ qui les démontrent.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/neon.css">
 <style>
 .comp{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:20px;align-items:start}
 .tabs{display:grid;gap:8px;position:sticky;top:90px}
 .tab{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);transition:border-color .2s,transform .2s}
 .tab:hover{transform:translateX(4px);border-color:var(--line2)}
-.tab b{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);color:var(--cy);font:600 16px "Space Grotesk",sans-serif}
+.tab b{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);color:var(--cy);font:600 16px Inter,sans-serif}
 .tab span{font-weight:600;font-size:15px;line-height:1.3}
 .tab small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px}
 .tab[aria-selected=true]{border-color:var(--cy);box-shadow:var(--glow)}
-.tab[aria-selected=true] b{background:var(--cy);color:#02121a;box-shadow:var(--glow)}
+.tab[aria-selected=true] b{background:var(--cy);color:#ffffff;box-shadow:var(--glow)}
 .cpanel{padding:clamp(20px,3vw,34px);display:grid;gap:24px;animation:swap .35s ease}
 @keyframes swap{from{opacity:0;transform:translateY(10px)}}
 .cpanel h2{font-size:clamp(26px,3vw,36px)}
@@ -25,14 +25,14 @@
 .sub{font:12px var(--mono);color:var(--dim);margin-bottom:12px}
 .ce{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ce li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:15px;line-height:1.45;transition:border-color .2s,background .2s}
-.ce li:hover{border-color:var(--line2);background:rgba(34,229,255,.04)}
+.ce li:hover{border-color:var(--line2);background:rgba(36,87,214,.04)}
 .ce li i{font:600 12px var(--mono);color:var(--cy);padding-top:2px;font-style:normal}
 .proofs{display:flex;flex-wrap:wrap;gap:8px}
-.proofs a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid rgba(139,92,246,.4);background:rgba(139,92,246,.1);color:#d7caff;text-decoration:none;font-weight:600;font-size:14px}
-.proofs a:hover{border-color:#b9a2ff;box-shadow:0 0 18px rgba(139,92,246,.4)}
+.proofs a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid rgba(109,79,209,.4);background:rgba(109,79,209,.1);color:#d7caff;text-decoration:none;font-weight:600;font-size:14px}
+.proofs a:hover{border-color:#6d4fd1;box-shadow:0 1px 2px rgba(16,24,40,.06)}
 .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
 .levels span{padding:11px 8px;border-radius:10px;border:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
-.levels span.on{border-color:var(--ok);color:var(--ok);box-shadow:0 0 16px rgba(60,255,160,.3)}
+.levels span.on{border-color:var(--ok);color:var(--ok);box-shadow:0 1px 2px rgba(16,24,40,.06)}
 @media(max-width:860px){.comp{grid-template-columns:1fr}.tabs{position:static;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.tab small{display:none}}
 
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;margin-top:clamp(36px,5vw,60px)}
@@ -40,31 +40,31 @@
 .radar .fig{position:relative;height:340px}
 .radar svg{position:absolute;inset:0;width:100%;height:100%}
 .ax{cursor:pointer}
-.ax:hover text{fill:#22e5ff}
+.ax:hover text{fill:#2457d6}
 .matrix{padding:20px}
 .matrix table{width:100%;min-width:560px;border-collapse:collapse}
 .matrix th,.matrix td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center;font-size:14px}
 .matrix th:first-child,.matrix td:first-child{text-align:left}
 .matrix thead th{font:600 13px var(--mono);color:var(--muted)}
 .matrix tbody tr{transition:background .15s}
-.matrix tbody tr:hover{background:rgba(34,229,255,.05)}
+.matrix tbody tr:hover{background:rgba(36,87,214,.05)}
 .matrix td a{color:var(--ink);text-decoration:none}
 .matrix td a:hover{color:var(--cy)}
-.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--cy);box-shadow:none}
 .dot.off{background:transparent;box-shadow:none;border:1px solid var(--line)}
-.matrix .hl{background:rgba(34,229,255,.07)}
+.matrix .hl{background:rgba(36,87,214,.07)}
 .note{font-size:13px;color:var(--dim);margin-top:10px}
 @media(max-width:960px){.duo{grid-template-columns:1fr}}
 
 /* ---- Détail par compétence ---- */
-.dnav{position:sticky;top:66px;z-index:30;margin:0 calc(-1*max(5vw,18px)) 28px;padding:10px max(5vw,18px);background:rgba(5,7,13,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.dnav{position:sticky;top:66px;z-index:30;margin:0 calc(-1*max(5vw,18px)) 28px;padding:10px max(5vw,18px);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .dnav .scroll{display:flex;gap:6px;max-width:1200px;margin:0 auto}
 .dnav a{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid transparent;color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
 .dnav a b{font:600 12px var(--mono);color:var(--cy)}
-.dnav a:hover,.dnav a.on{border-color:var(--line2);color:var(--ink);background:rgba(34,229,255,.06)}
+.dnav a:hover,.dnav a.on{border-color:var(--line2);color:var(--ink);background:rgba(36,87,214,.06)}
 .cd{scroll-margin-top:140px;display:grid;gap:22px;padding:clamp(22px,3vw,36px);margin-bottom:22px}
 .cd-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
-.cd-code{display:grid;place-items:center;width:72px;height:72px;border-radius:18px;border:1px solid var(--cy);color:var(--cy);font:600 26px "Space Grotesk",sans-serif;box-shadow:var(--glow);background:rgba(34,229,255,.06)}
+.cd-code{display:grid;place-items:center;width:72px;height:72px;border-radius:18px;border:1px solid var(--cy);color:var(--cy);font:600 26px Inter,sans-serif;box-shadow:var(--glow);background:rgba(36,87,214,.06)}
 .cd-head h3{font-size:clamp(22px,2.8vw,32px)}
 .cd-head .ref{font-size:14px;color:var(--muted);margin-top:6px}
 .cd-head .ref b{font:12px var(--mono);color:var(--dim);font-weight:400}
@@ -73,24 +73,24 @@
 .gauge span{font:12px var(--mono);color:var(--muted);text-align:center}
 .cd-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
 .ladder{display:grid;gap:8px}
-.rung{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(10,16,34,.6);transition:border-color .2s,background .2s}
+.rung{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.96);transition:border-color .2s,background .2s}
 .rung i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);font:600 13px var(--mono);font-style:normal;color:var(--cy)}
 .rung b{display:block;font-size:15px;line-height:1.3}
 .rung small{display:block;font:12px var(--mono);color:var(--dim);margin-top:2px}
 .rung em{font:600 11px var(--mono);font-style:normal;padding:4px 8px;border-radius:6px;white-space:nowrap}
-.rung em.t{color:#02121a;background:var(--cy)}
-.rung em.p{color:var(--ok);border:1px solid rgba(60,255,160,.4)}
+.rung em.t{color:#ffffff;background:var(--cy)}
+.rung em.p{color:var(--ok);border:1px solid rgba(23,138,76,.4)}
 .rung:hover{border-color:var(--line2)}
-.rung[aria-pressed=true]{border-color:var(--cy);background:rgba(34,229,255,.08)}
-.rung[aria-pressed=true] i{background:var(--cy);color:#02121a}
+.rung[aria-pressed=true]{border-color:var(--cy);background:rgba(36,87,214,.08)}
+.rung[aria-pressed=true] i{background:var(--cy);color:#ffffff}
 .acs{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
 .acs li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:14.5px;line-height:1.4;animation:acIn .35s ease both}
 .acs li span{font:600 11px var(--mono);color:var(--vi);padding-top:2px}
 @keyframes acIn{from{opacity:0;transform:translateY(6px)}}
 .sits{display:flex;flex-wrap:wrap;gap:6px}
-.sits span{font-size:13.5px;padding:7px 11px;border-radius:9px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.28);color:#d9ccff}
+.sits span{font-size:13.5px;padding:7px 11px;border-radius:9px;background:rgba(109,79,209,.1);border:1px solid rgba(109,79,209,.28);color:#d9ccff}
 .prv{display:grid;gap:8px}
-.pv{position:relative;display:grid;gap:4px;padding:14px 16px 14px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(10,16,34,.6);text-decoration:none;color:var(--ink)}
+.pv{position:relative;display:grid;gap:4px;padding:14px 16px 14px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.96);text-decoration:none;color:var(--ink)}
 .pv::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--cy);box-shadow:var(--glow)}
 .pv b{font-size:15px}
 .pv span{font-size:14px;color:var(--muted)}

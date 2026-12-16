@@ -6,7 +6,7 @@
 <title>Passions — Emile Frezza</title>
 <meta name="description" content="Les passions d'Emile Frezza : sport collectif, jeux vidéo, informatique et montagne, et ce qu'elles lui apportent.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/neon.css">
 <style>
 .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -27,7 +27,7 @@
 .txt{display:grid;gap:16px}
 .txt .k{font:13px var(--mono);color:var(--c)}
 .txt h2{font-size:clamp(32px,4.4vw,52px)}
-.txt h2 span{color:var(--c);text-shadow:0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
+.txt h2 span{color:var(--c);text-shadow:none}
 .txt .tag{font:13px var(--mono);color:var(--muted)}
 .txt p{color:var(--muted);font-size:17px}
 .gains{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -35,7 +35,7 @@
 .gains li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
 .gl{font:12px var(--mono);color:var(--dim)}
 .scene{position:relative;padding:16px;display:grid;gap:12px}
-.scene .fig{position:relative;height:360px;border-radius:12px;overflow:hidden;background:rgba(4,7,16,.85)}
+.scene .fig{position:relative;height:360px;border-radius:12px;overflow:hidden;background:#f7f9fc;border:1px solid var(--line)}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 .scene .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .scene .out{min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px;color:var(--muted)}
@@ -43,7 +43,7 @@
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stat div{padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
 .stat span{display:block;font:11.5px var(--mono);color:var(--dim)}
-.stat b{font:600 20px "Space Grotesk",sans-serif}
+.stat b{font:600 20px Inter,sans-serif}
 .rng{display:flex;align-items:center;gap:10px;flex:1 1 240px;font:13px var(--mono);color:var(--muted)}
 .rng input{flex:1;accent-color:var(--c)}
 .hit{cursor:pointer}
@@ -63,7 +63,7 @@
   <div class="wrap pick" id="pick"></div>
 </section>
 
-<section class="band ps" id="sport" style="--c:#3cffa0">
+<section class="band ps" id="sport" style="--c:#178a4c">
   <div class="wrap grid">
     <div class="txt reveal" data-p="sport"></div>
     <div class="panel scene reveal">
@@ -74,7 +74,7 @@
   </div>
 </section>
 
-<section class="band ps" id="jeux" style="--c:#8b5cf6">
+<section class="band ps" id="jeux" style="--c:#6d4fd1">
   <div class="wrap grid">
     <div class="txt reveal" data-p="jeux"></div>
     <div class="panel scene reveal">
@@ -86,18 +86,18 @@
   </div>
 </section>
 
-<section class="band ps" id="tech" style="--c:#22e5ff">
+<section class="band ps" id="tech" style="--c:#2457d6">
   <div class="wrap grid">
     <div class="txt reveal" data-p="tech"></div>
     <div class="panel scene reveal">
-      <div class="gl">// exemple : mon projet de robot de veille d'annonces, pensé pour tourner sur mon VPS</div>
-      <div class="fig" id="tFig"><svg id="tSvg" aria-label="Chaîne d'automatisation : cliquez une étape"></svg></div>
-      <div class="out" id="tOut" aria-live="polite">Cliquez une étape de la chaîne pour voir ce qu'elle fait.</div>
+      <div class="gl">// ma démarche : le cycle de vie d'un projet informatique</div>
+      <div class="fig" id="tFig"><svg id="tSvg" aria-label="Cycle de vie d'un projet : cliquez une étape"></svg></div>
+      <div class="out" id="tOut" aria-live="polite">Cliquez une étape pour voir comment je l'aborde.</div>
     </div>
   </div>
 </section>
 
-<section class="band ps" id="montagne" style="--c:#cfe8ff">
+<section class="band ps" id="montagne" style="--c:#4f7396">
   <div class="wrap grid">
     <div class="txt reveal" data-p="montagne"></div>
     <div class="panel scene reveal">

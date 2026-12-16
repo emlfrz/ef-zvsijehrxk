@@ -12,7 +12,7 @@ Site portfolio du BUT R&T (parcours Pilotage de projets de réseaux), en HTML, C
 | `labo.html` | Atelier à 7 onglets : mes infras, simulateur façon Packet Tracer, console Cisco IOS, Wireshark simulé, défis (panne, tickets helpdesk, quiz), modèle OSI, sous-réseaux et VLSM (lien direct : `labo.html#sim`, `#cli`, `#wire`, `#defis`…) |
 | `parcours.html` | Frise en barres, timeline, outils |
 | `passions.html` | Sport collectif, jeux vidéo, informatique, montagne, avec une scène interactive chacune |
-| `contact.html` | Coordonnées, fenêtre de stage, préparation d'un message |
+| `contact.html` | Coordonnées, préparation d'un message |
 
 Le labo est découpé en fichiers `assets/labo-*.js` (un par outil) et `assets/labo.css`. Le style et les effets communs (menu, curseur, transitions, palette Ctrl+K, fond animé) sont dans `assets/neon.css` et `assets/core.js`.
 
