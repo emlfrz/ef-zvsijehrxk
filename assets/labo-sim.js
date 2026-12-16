@@ -81,12 +81,12 @@ function draw() {
   S.links.forEach(l => {
     const A = dev(l.a), B = dev(l.b), a = px(A), b = px(B), on = sel && sel.id === l.id;
     h += `<g class="slink${on ? " sel" : ""}" data-l="${l.id}"><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="18"/>
-      <line class="v" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#5b6f9f" stroke-opacity=".7" stroke-width="2.2" pointer-events="none"/></g>`;
+      <line class="v" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#6b778c" stroke-opacity=".7" stroke-width="2.2" pointer-events="none"/></g>`;
     [[A, a, b], [B, b, a]].forEach(([D, p, q]) => {
       if (D.type !== "router") return;
       const f = D.ifs[l.id], len = Math.hypot(q.x - p.x, q.y - p.y) || 1, ux = (q.x - p.x) / len, uy = (q.y - p.y) / len;
       const vert = Math.abs(ux) <= .3, tx = vert ? p.x + 30 : p.x + ux * 30, ty = vert ? p.y + uy * 36 + 4 : p.y + uy * 30 - 10, anc = vert ? "start" : ux > 0 ? "start" : "end";
-      h += `<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="10.5" font-family="JetBrains Mono, monospace" fill="${f && f.ip ? "#7ec8ff" : "#ffb547"}" style="paint-order:stroke;stroke:#05070d;stroke-width:3px" pointer-events="none">${esc(ifName(D, l))}${f && f.ip ? " ." + f.ip.split(".")[3] : " ?"}</text>`;
+      h += `<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="10.5" font-family="JetBrains Mono, monospace" fill="${f && f.ip ? "#2f6fc4" : "#b86e00"}" style="paint-order:stroke;stroke:#f5f6f8;stroke-width:3px" pointer-events="none">${esc(ifName(D, l))}${f && f.ip ? " ." + f.ip.split(".")[3] : " ?"}</text>`;
     });
   });
   h += `<g class="spk"></g>`;
@@ -94,12 +94,12 @@ function draw() {
     const p = px(d), on = sel && sel.id === d.id, src = cableFrom === d.id;
     const lbl = isHost(d) ? (d.ip ? `${d.ip}/${d.cidr}` : "pas d'IP") : d.type === "router" ? `${linksOf(d.id).length} interface${linksOf(d.id).length > 1 ? "s" : ""}` : "switch";
     h += `<g class="snode${on ? " sel" : ""}${src ? " src" : ""}" data-d="${d.id}" transform="translate(${p.x} ${p.y})" tabindex="0" role="button" aria-label="${esc(d.name)}">
-      <rect class="b" x="-24" y="-24" width="48" height="48" rx="12" fill="#0a1022" stroke="#22e5ff" stroke-width="1.6"/>
-      <path d="${ICONS[d.type]}" transform="translate(-12 -12)" fill="none" stroke="#22e5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-      <text y="40" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e6ecff" style="paint-order:stroke;stroke:#05070d;stroke-width:4px" pointer-events="none">${esc(d.name)}</text>
-      <text y="55" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="${isHost(d) && !d.ip ? "#ffb547" : "#8d98b8"}" style="paint-order:stroke;stroke:#05070d;stroke-width:3px" pointer-events="none">${esc(lbl)}</text></g>`;
+      <rect class="b" x="-24" y="-24" width="48" height="48" rx="12" fill="#ffffff" stroke="#2457d6" stroke-width="1.6"/>
+      <path d="${ICONS[d.type]}" transform="translate(-12 -12)" fill="none" stroke="#2457d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+      <text y="40" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1a2230" style="paint-order:stroke;stroke:#f5f6f8;stroke-width:4px" pointer-events="none">${esc(d.name)}</text>
+      <text y="55" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="${isHost(d) && !d.ip ? "#b86e00" : "#556072"}" style="paint-order:stroke;stroke:#f5f6f8;stroke-width:3px" pointer-events="none">${esc(lbl)}</text></g>`;
   });
-  if (!S.devs.length) h += `<text x="50%" y="50%" text-anchor="middle" fill="#5b6585" font-size="15">Plan de travail vide : ajoutez des équipements avec la barre ci-dessus</text>`;
+  if (!S.devs.length) h += `<text x="50%" y="50%" text-anchor="middle" fill="#8590a2" font-size="15">Plan de travail vide : ajoutez des équipements avec la barre ci-dessus</text>`;
   svg.innerHTML = h;
 }
 const sRO = new ResizeObserver(draw); sRO.observe(stage);
@@ -306,7 +306,7 @@ ANIM.push(() => {
     if (p.t >= 1) { p.t = 0; p.seg++; if (p.seg >= p.path.length - 1) { p.done(); return false; } }
     const A = dev(p.path[p.seg]), B = dev(p.path[p.seg + 1]); if (!A || !B) { p.done(); return false; }
     const a = px(A), b = px(B);
-    h += `<rect x="${a.x + (b.x - a.x) * p.t - 7}" y="${a.y + (b.y - a.y) * p.t - 5}" width="14" height="10" rx="2" fill="${p.col}" style="filter:drop-shadow(0 0 6px ${p.col})"/>`;
+    h += `<rect x="${a.x + (b.x - a.x) * p.t - 7}" y="${a.y + (b.y - a.y) * p.t - 5}" width="14" height="10" rx="2" fill="${p.col}" style=""/>`;
     return true;
   });
   g.innerHTML = h;
@@ -326,10 +326,10 @@ async function ping(srcId, dstTxt, quiet) {
   const back = fw.ok ? route(target, ifaces(src)[0].ip) : null;
   for (let i = 0; i < 4; i++) {
     if (fw.ok && back.ok) {
-      if (i === 0 || i === 3) { await travel(fw.path, "#ffb547", i ? .12 : .06); await travel(back.path, "#3cffa0", i ? .12 : .06); } else await sleep(250);
+      if (i === 0 || i === 3) { await travel(fw.path, "#b86e00", i ? .12 : .06); await travel(back.path, "#178a4c", i ? .12 : .06); } else await sleep(250);
       log(`Réponse de ${toIp(dst)} : octets=32 temps=${1 + Math.round(Math.random() * 3 * (fw.hops + 1))} ms TTL=${128 - fw.hops}`, "ok"); ok++;
     } else {
-      if (i === 0 && fw.path) await travel(fw.path, "#ff4d6d");
+      if (i === 0 && fw.path) await travel(fw.path, "#cf3a3a");
       else await sleep(350);
       if (!fw.ok && fw.errIp) log(`Réponse de ${fw.errIp} : impossible de joindre l'hôte de destination.`, "er");
       else log("Délai d'attente de la demande dépassé.", "er");

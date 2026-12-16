@@ -53,8 +53,8 @@ async function gPing(id) {
   let cut = path.length;
   for (let i = 0; i < path.length - 1; i++) if (gNet.key(path[i], path[i + 1]) === G.broken) { cut = i + 1; break; }
   glog(`$ ping ${n.name}`, "dim");
-  if (cut === path.length) { await gNet.travel(path, "#ffb547", .07); await gNet.travel([...path].reverse(), "#3cffa0", .07); gNet.status[id] = "ok"; glog(`✓ ${n.name} répond (${(.4 + Math.random()).toFixed(2)} ms)`, "ok"); }
-  else { await gNet.travel(path.slice(0, cut), "#ffb547", .07); gNet.status[id] = "bad"; glog(`✗ ${n.name} : délai d'attente dépassé`, "er"); }
+  if (cut === path.length) { await gNet.travel(path, "#b86e00", .07); await gNet.travel([...path].reverse(), "#178a4c", .07); gNet.status[id] = "ok"; glog(`✓ ${n.name} répond (${(.4 + Math.random()).toFixed(2)} ms)`, "ok"); }
+  else { await gNet.travel(path.slice(0, cut), "#b86e00", .07); gNet.status[id] = "bad"; glog(`✗ ${n.name} : délai d'attente dépassé`, "er"); }
   gNet.draw(); G.busy = false;
 }
 async function gFix(k) {
@@ -153,7 +153,7 @@ function showTicket() {
     if (!good) b.classList.add("wrong");
     const pts = good ? (K.act === 0 ? 40 : Math.max(40, 100 - 15 * Math.max(0, K.act - 2))) : 0;
     if (good) { K.okN++; K.score += pts; }
-    $("#kFix").insertAdjacentHTML("beforeend", `<p class="expl" style="padding:12px 14px;border-radius:10px;background:rgba(34,229,255,.06);color:var(--muted);font-size:15px"><b style="color:${good ? "var(--ok)" : "var(--red)"}">${good ? `Ticket résolu : +${pts} points.` : "Mauvais diagnostic."}</b> ${esc(t.why)}${!good || K.act ? "" : " (Diagnostiquer sans outil, c'est risqué : 40 points seulement.)"}</p><button class="btn primary" id="kNext" style="justify-self:start">${K.i < 4 ? "Ticket suivant →" : "Voir le bilan"}</button>`);
+    $("#kFix").insertAdjacentHTML("beforeend", `<p class="expl" style="padding:12px 14px;border-radius:10px;background:rgba(36,87,214,.06);color:var(--muted);font-size:15px"><b style="color:${good ? "var(--ok)" : "var(--red)"}">${good ? `Ticket résolu : +${pts} points.` : "Mauvais diagnostic."}</b> ${esc(t.why)}${!good || K.act ? "" : " (Diagnostiquer sans outil, c'est risqué : 40 points seulement.)"}</p><button class="btn primary" id="kNext" style="justify-self:start">${K.i < 4 ? "Ticket suivant →" : "Voir le bilan"}</button>`);
     $("#kNext").addEventListener("click", () => { K.i++; showTicket(); });
     kHud();
   }));

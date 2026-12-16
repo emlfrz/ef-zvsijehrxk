@@ -41,17 +41,17 @@ function Net(stage, svg, o = {}) {
     let h = "<g class='links'>";
     net.links.forEach(([a, b, mon]) => {
       const k = key(a, b), st = net.linkState[k];
-      const col = st === "ok" ? "#3cffa0" : st === "bad" ? "#ff4d6d" : mon ? "#3cffa0" : "#5b6f9f";
+      const col = st === "ok" ? "#178a4c" : st === "bad" ? "#cf3a3a" : mon ? "#178a4c" : "#6b778c";
       if (o.linkClick) h += `<line class="lh" data-k="${k}" x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="transparent" stroke-width="22"/>`;
-      h += `<line class="lk" x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="${col}" stroke-opacity="${st ? 1 : mon ? .6 : .55}" stroke-width="${st ? 3 : 2}" ${mon && !st ? 'stroke-dasharray="5 6"' : ""} style="pointer-events:none${st ? ";filter:drop-shadow(0 0 6px " + col + ")" : ""}"/>`;
+      h += `<line class="lk" x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="${col}" stroke-opacity="${st ? 1 : mon ? .6 : .55}" stroke-width="${st ? 3 : 2}" ${mon && !st ? 'stroke-dasharray="5 6"' : ""} style="pointer-events:none${st ? ";" : ""}"/>`;
     });
     h += "</g><g class='pk'></g>";
     net.nodes.forEach(n => {
-      const p = P[n.id], st = net.status[n.id], ring = st === "ok" ? "#3cffa0" : st === "bad" ? "#ff4d6d" : "#22e5ff";
+      const p = P[n.id], st = net.status[n.id], ring = st === "ok" ? "#178a4c" : st === "bad" ? "#cf3a3a" : "#2457d6";
       h += `<g class="nd${net.sel === n.id ? " sel" : ""}" data-n="${n.id}" transform="translate(${p.x} ${p.y})" tabindex="0" role="button" aria-label="${esc(n.name)}">
-        <rect class="b" x="-24" y="-24" width="48" height="48" rx="12" fill="${n.mine ? "#22e5ff" : "#0a1022"}" stroke="${ring}" stroke-width="${st ? 2.5 : 1.5}" ${n.mine || st ? `style="filter:drop-shadow(0 0 8px ${ring})"` : ""}/>
-        <path d="${ICONS[n.k]}" transform="translate(-12 -12)" fill="none" stroke="${n.mine ? "#02121a" : "#22e5ff"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <text ${p.side ? 'x="-32" y="5" text-anchor="end"' : 'y="42" text-anchor="middle"'} font-size="12.5" font-weight="600" fill="#e6ecff" style="paint-order:stroke;stroke:#05070d;stroke-width:4px">${esc(n.name)}</text></g>`;
+        <rect class="b" x="-24" y="-24" width="48" height="48" rx="12" fill="${n.mine ? "#2457d6" : "#ffffff"}" stroke="${ring}" stroke-width="${st ? 2.5 : 1.5}" ${n.mine || st ? `style=""` : ""}/>
+        <path d="${ICONS[n.k]}" transform="translate(-12 -12)" fill="none" stroke="${n.mine ? "#ffffff" : "#2457d6"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text ${p.side ? 'x="-32" y="5" text-anchor="end"' : 'y="42" text-anchor="middle"'} font-size="12.5" font-weight="600" fill="#1a2230" style="paint-order:stroke;stroke:#f5f6f8;stroke-width:4px">${esc(n.name)}</text></g>`;
     });
     svg.innerHTML = h;
     $$(".nd", svg).forEach(g => {
@@ -67,7 +67,7 @@ function Net(stage, svg, o = {}) {
   net.spawn = () => {
     if (!o.ambient || !net.ambientOn || !net.inView || document.hidden || reduce) return;
     const l = net.links[Math.floor(Math.random() * net.links.length)];
-    net.packets.push({ path: Math.random() < .5 ? [l[0], l[1]] : [l[1], l[0]], seg: 0, t: 0, v: .012 + Math.random() * .01, col: l[2] ? "#3cffa0" : "#22e5ff", r: 3.5 });
+    net.packets.push({ path: Math.random() < .5 ? [l[0], l[1]] : [l[1], l[0]], seg: 0, t: 0, v: .012 + Math.random() * .01, col: l[2] ? "#178a4c" : "#2457d6", r: 3.5 });
   };
   net.frame = () => {
     const g = svg.querySelector(".pk"); if (!g) return;
@@ -77,7 +77,7 @@ function Net(stage, svg, o = {}) {
       if (p.t >= 1) { p.t = 0; p.seg++; if (p.seg >= p.path.length - 1) { p.done && p.done(); return false; } }
       const a = net.P[p.path[p.seg]], b = net.P[p.path[p.seg + 1]];
       if (!a || !b) { p.done && p.done(); return false; }
-      h += `<circle cx="${a.x + (b.x - a.x) * p.t}" cy="${a.y + (b.y - a.y) * p.t}" r="${p.r}" fill="${p.col}" style="filter:drop-shadow(0 0 6px ${p.col})"/>`;
+      h += `<circle cx="${a.x + (b.x - a.x) * p.t}" cy="${a.y + (b.y - a.y) * p.t}" r="${p.r}" fill="${p.col}" style=""/>`;
       return true;
     });
     g.innerHTML = h;
@@ -160,7 +160,7 @@ $("#pingBtn").addEventListener("click", async () => {
   showNode(dst.id);
   const times = [];
   for (let i = 1; i <= 3; i++) {
-    await tNet.travel(path, "#ffb547"); await tNet.travel([...path].reverse(), "#3cffa0");
+    await tNet.travel(path, "#b86e00"); await tNet.travel([...path].reverse(), "#178a4c");
     const ms = (.3 + Math.random() * 1.2).toFixed(2); times.push(+ms);
     log.textContent += `64 octets de ${ipOf(dst.id)} : icmp_seq=${i} ttl=64 temps=${ms} ms\n`; log.scrollTop = log.scrollHeight;
     await sleep(200);

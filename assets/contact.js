@@ -1,18 +1,8 @@
-/* Page Contact : copie, fenêtre de stage, composeur de message. */
+/* Page Contact : copie, composeur de message. */
 {
 const { $, $$, copy, reveal } = UI;
 const MAIL = "emile.frezza1@gmail.com";
 $$("[data-copy]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); copy(b.dataset.copy, "Adresse copiée"); }));
-
-/* Fenêtre de stage : du 15 mars au 2 juillet 2027 */
-const start = new Date(2027, 2, 15), end = new Date(2027, 6, 2);
-const days = Math.round((end - start) / 864e5) + 1;
-$("#weeks").innerHTML = `<span>${Math.floor(days / 7)} semaines</span> de stage`;
-const m0 = new Date(2027, 2, 1), m5 = new Date(2027, 7, 1), span = $("#span");
-const pos = d => (d - m0) / (m5 - m0) * 100;
-span.style.left = pos(start) + "%"; span.style.width = (pos(end) - pos(start)) + "%";
-const aObs = new IntersectionObserver(es => { if (es[0].isIntersecting) { $("#avail").classList.add("in"); aObs.disconnect(); } }, { threshold: .4 });
-aObs.observe($("#avail"));
 
 /* Composeur */
 const f = { name: $("#fName"), org: $("#fOrg"), type: $("#fType"), msg: $("#fMsg") };

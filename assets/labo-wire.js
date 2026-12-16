@@ -184,18 +184,18 @@ function drawFlow() {
   const fig = $("#wFlowFig"), svg = $("#wFlow"), W = fig.clientWidth; if (!W) return;
   const list = filtered.filter(p => p.n <= shown);
   const lanes = []; list.forEach(p => [p.a.from, p.a.to].forEach(x => { if (!lanes.includes(x)) lanes.push(x); }));
-  if (!list.length) { svg.setAttribute("height", 60); svg.innerHTML = `<text x="12" y="30" fill="#5b6585" font-size="14">Aucune trame à afficher.</text>`; return; }
+  if (!list.length) { svg.setAttribute("height", 60); svg.innerHTML = `<text x="12" y="30" fill="#8590a2" font-size="14">Aucune trame à afficher.</text>`; return; }
   const H = 56 + list.length * 30, narrow = W < 600, left = narrow ? 30 : 70, X = i => left + i * (W - left * 2) / Math.max(1, lanes.length - 1);
   svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  let h = lanes.map((ln, i) => `<text x="${X(i)}" y="18" text-anchor="middle" font-size="${narrow ? 10 : 12}" font-family="JetBrains Mono, monospace" fill="#22e5ff">${esc(ln)}</text><line x1="${X(i)}" y1="28" x2="${X(i)}" y2="${H - 6}" stroke="rgba(120,160,255,.25)" stroke-dasharray="3 4"/>`).join("");
-  const COL = { ARP: "#f5d76e", DNS: "#7ec8ff", TCP: "#b9a2ff", HTTP: "#3cffa0", ICMP: "#ff9ad5" };
+  let h = lanes.map((ln, i) => `<text x="${X(i)}" y="18" text-anchor="middle" font-size="${narrow ? 10 : 12}" font-family="JetBrains Mono, monospace" fill="#2457d6">${esc(ln)}</text><line x1="${X(i)}" y1="28" x2="${X(i)}" y2="${H - 6}" stroke="rgba(26,34,48,.25)" stroke-dasharray="3 4"/>`).join("");
+  const COL = { ARP: "#a8860b", DNS: "#2f6fc4", TCP: "#6d4fd1", HTTP: "#178a4c", ICMP: "#c2418b" };
   list.forEach((p, k) => {
     const y = 46 + k * 30, a = X(lanes.indexOf(p.a.from)), b = X(lanes.indexOf(p.a.to)), c = COL[p.proto], dir = b > a ? 1 : -1, on = p.n === selN;
     const lbl = p.proto === "TCP" ? (p.info.match(/\[(.*?)\]/) || [, "TCP"])[1] : p.proto === "HTTP" ? p.info.split(" (")[0] : p.proto === "DNS" ? (p.info.includes("response") ? "DNS réponse" : "DNS requête") : p.proto === "ARP" ? (p.info.startsWith("Who") ? "ARP qui a… ?" : "ARP réponse") : p.info.includes("request") ? "Echo request" : "Echo reply";
-    h += `<g class="hot" data-n="${p.n}" style="cursor:pointer"><rect x="0" y="${y - 16}" width="${W}" height="28" fill="${on ? "rgba(34,229,255,.08)" : "transparent"}"/>
+    h += `<g class="hot" data-n="${p.n}" style="cursor:pointer"><rect x="0" y="${y - 16}" width="${W}" height="28" fill="${on ? "rgba(36,87,214,.08)" : "transparent"}"/>
       <line x1="${a}" y1="${y}" x2="${b - dir * 6}" y2="${y}" stroke="${c}" stroke-width="${on ? 2.5 : 1.6}"/><path d="M${b} ${y} l${-dir * 9} -5 v10 z" fill="${c}"/>
-      <text x="${(a + b) / 2}" y="${y - 5}" text-anchor="middle" font-size="11.5" fill="#e6ecff" style="paint-order:stroke;stroke:#05070d;stroke-width:3px">${esc(lbl)}</text>
-      <text x="4" y="${y + 4}" font-size="10" fill="#5b6585" font-family="JetBrains Mono, monospace">${p.n}</text></g>`;
+      <text x="${(a + b) / 2}" y="${y - 5}" text-anchor="middle" font-size="11.5" fill="#1a2230" style="paint-order:stroke;stroke:#f5f6f8;stroke-width:3px">${esc(lbl)}</text>
+      <text x="4" y="${y + 4}" font-size="10" fill="#8590a2" font-family="JetBrains Mono, monospace">${p.n}</text></g>`;
   });
   svg.innerHTML = h;
   $$("g[data-n]", svg).forEach(g => g.addEventListener("click", () => { select(+g.dataset.n); drawFlow(); $(`#wTable tr[data-n="${g.dataset.n}"]`)?.scrollIntoView({ block: "nearest" }); }));
