@@ -21,27 +21,27 @@ if (!reduce) (async () => {
 /* ---- Carte des compétences ---- */
 const svg = $("#heroSvg"), tip = $("#tip"), cx = 210, cy = 210, R = 145;
 const pts = COMPETENCES.map((c, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / COMPETENCES.length; return { c, x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) }; });
-let h = `<defs><radialGradient id="core"><stop offset="0" stop-color="#22e5ff" stop-opacity=".55"/><stop offset="1" stop-color="#22e5ff" stop-opacity="0"/></radialGradient>
+let h = `<defs><radialGradient id="core"><stop offset="0" stop-color="#2457d6" stop-opacity=".55"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
 <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<circle cx="${cx}" cy="${cy}" r="${R + 40}" fill="none" stroke="rgba(120,160,255,.12)"/>
-<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(34,229,255,.18)" stroke-dasharray="2 7">${reduce ? "" : `<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="60s" repeatCount="indefinite"/>`}</circle>
+<circle cx="${cx}" cy="${cy}" r="${R + 40}" fill="none" stroke="rgba(26,34,48,.12)"/>
+<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(36,87,214,.18)" stroke-dasharray="2 7">${reduce ? "" : `<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="60s" repeatCount="indefinite"/>`}</circle>
 <circle cx="${cx}" cy="${cy}" r="110" fill="url(#core)"/>`;
 pts.forEach((p, i) => {
   const q = pts[(i + 2) % pts.length];
-  h += `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="rgba(139,92,246,.25)" stroke-width="1"/>`;
-  h += `<path id="hp${i}" d="M${cx} ${cy}L${p.x} ${p.y}" stroke="rgba(34,229,255,.4)" stroke-width="1.5" fill="none"/>`;
-  if (!reduce) h += `<circle r="3.5" fill="#22e5ff" filter="url(#gl)"><animateMotion dur="${1.8 + i * .4}s" repeatCount="indefinite" keyPoints="${i % 2 ? "1;0" : "0;1"}" keyTimes="0;1" calcMode="linear"><mpath href="#hp${i}"/></animateMotion></circle>`;
+  h += `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="rgba(109,79,209,.25)" stroke-width="1"/>`;
+  h += `<path id="hp${i}" d="M${cx} ${cy}L${p.x} ${p.y}" stroke="rgba(36,87,214,.4)" stroke-width="1.5" fill="none"/>`;
+  if (!reduce) h += `<circle r="3.5" fill="#2457d6" ><animateMotion dur="${1.8 + i * .4}s" repeatCount="indefinite" keyPoints="${i % 2 ? "1;0" : "0;1"}" keyTimes="0;1" calcMode="linear"><mpath href="#hp${i}"/></animateMotion></circle>`;
 });
 pts.forEach(p => {
   const below = p.y > cy + 10;
   h += `<g class="hn" data-c="${p.c.id}" tabindex="0" role="button" aria-label="${esc(p.c.name)}">
     <circle cx="${p.x}" cy="${p.y}" r="38" fill="transparent"/>
-    <circle class="ring" cx="${p.x}" cy="${p.y}" r="28" fill="#0a1022" stroke="#22e5ff" stroke-width="1.5"/>
-    <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="600" font-size="15" fill="#22e5ff">${p.c.code}</text>
-    <text x="${p.x}" y="${below ? p.y + 50 : p.y - 40}" text-anchor="middle" font-size="14" font-weight="600" fill="#e6ecff">${esc(p.c.short)}</text></g>`;
+    <circle class="ring" cx="${p.x}" cy="${p.y}" r="28" fill="#ffffff" stroke="#2457d6" stroke-width="1.5"/>
+    <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-family="Inter, Inter, sans-serif" font-weight="600" font-size="15" fill="#2457d6">${p.c.code}</text>
+    <text x="${p.x}" y="${below ? p.y + 50 : p.y - 40}" text-anchor="middle" font-size="14" font-weight="600" fill="#1a2230">${esc(p.c.short)}</text></g>`;
 });
-h += `<circle cx="${cx}" cy="${cy}" r="46" fill="#05070d" stroke="#22e5ff" stroke-width="2" filter="url(#gl)"/>
-<text x="${cx}" y="${cy + 8}" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="600" font-size="24" fill="#22e5ff">EF</text>`;
+h += `<circle cx="${cx}" cy="${cy}" r="46" fill="#f5f6f8" stroke="#2457d6" stroke-width="2" />
+<text x="${cx}" y="${cy + 8}" text-anchor="middle" font-family="Inter, Inter, sans-serif" font-weight="600" font-size="24" fill="#2457d6">EF</text>`;
 svg.innerHTML = h;
 $$(".hn", svg).forEach(g => {
   const c = compById[g.dataset.c], n = SAE.filter(s => s.comps.includes(c.id)).length;
@@ -95,7 +95,7 @@ const CMDS = {
     ["goto &lt;page&gt;", "changer de page"], ["game", "lancer le mini-jeu"], ["history · clear", ""]
   ].map(([c, d]) => `  <span class="ok">${c.padEnd(26)}</span><span class="dim">${d}</span>`).join("\n")),
   whoami: () => print("Emile Frezza — étudiant en 3ᵉ année de BUT Réseaux &amp; Télécommunications, parcours Pilotage de projets de réseaux, IUT de Montbéliard."),
-  about: () => print("Je conçois, administre et documente des infrastructures réseau, et je pilote les projets qui les mettent en place.\nJe cherche un stage du <span class=\"ok\">15 mars au 2 juillet 2027</span>, de préférence dans la région lyonnaise."),
+  about: () => print("Je conçois, administre et documente des infrastructures réseau, et je pilote les projets qui les mettent en place.\nJe suis en 3ᵉ année de BUT R&amp;T, parcours <span class=\"ok\">Pilotage de projets de réseaux</span>."),
   competences: a => {
     const c = a[0] && compById[a[0].toLowerCase()];
     if (c) return print(`<span class="ok">${c.code} · ${esc(c.name)}</span>\n${c.ce.map(x => "  ✓ " + esc(x)).join("\n")}\n<span class="dim">Démontrée dans : ${SAE.filter(s => s.comps.includes(c.id)).map(s => esc(s.code)).join(", ")} — goto competences</span>`);
@@ -127,7 +127,7 @@ const CMDS = {
 <span class="p">   ███████╗██║     </span>   <span class="vi">Certifs</span>   : CCNA · MOOC ANSSI · Pix
 <span class="p">   ╚══════╝╚═╝     </span>   <span class="vi">Langues</span>   : FR · EN B2 · IT B1
                        <span class="vi">Stack</span>     : Cisco · Debian · Proxmox · Zabbix · Python
-                       <span class="vi">Statut</span>    : recherche un stage (mars → juillet 2027)`),
+                       <span class="vi">Statut</span>    : étudiant, IUT de Montbéliard`),
   ping: async a => {
     const host = (a[0] || "").replace(/[^\w.-]/g, "");
     if (!host) return print("ping : hôte manquant (essayez ping dpi)", "er");
@@ -158,7 +158,7 @@ const CMDS = {
   echo: a => print(esc(a.join(" "))),
   clear: () => { out.innerHTML = ""; },
   sudo: () => print("Permission refusée. Mais l'initiative est notée.", "er"),
-  exit: () => print("Impossible de quitter : il reste un stage à décrocher.", "dim")
+  exit: () => print("Impossible de quitter : il reste des réseaux à monter.", "dim")
 };
 const NAMES = Object.keys(CMDS);
 async function run(line) {

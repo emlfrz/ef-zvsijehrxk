@@ -14,7 +14,7 @@ $$(".txt[data-p]").forEach((el, i) => {
   const p = byId[el.dataset.p], words = p.title.split(" "), last = words.pop();
   el.innerHTML = `<span class="k">0${i + 1} / passion</span><h2>${esc(words.join(" "))} <span>${esc(last)}</span></h2><span class="tag">${esc(p.tag)}</span><p>${esc(p.intro)}</p>
     <div><p class="gl" style="margin-bottom:8px">// ce que ça m'apporte en entreprise</p><ul class="gains">${p.gains.map(g => `<li>${esc(g)}</li>`).join("")}</ul></div>
-    ${p.details ? `<p>${esc(p.details)}</p>` : todo(p.id === "sport" ? "mon club, mon poste, depuis combien de temps je joue" : p.id === "jeux" ? "mes jeux préférés et ce que j'y aime" : p.id === "tech" ? "mes projets perso à montrer (liens GitHub)" : "mes sorties ou massifs préférés")}`;
+    ${p.details ? `<p>${esc(p.details)}</p>` : p.id === "sport" ? "" : todo(p.id === "sport" ? "mon club, mon poste, depuis combien de temps je joue" : p.id === "jeux" ? "mes jeux préférés et ce que j'y aime" : p.id === "tech" ? "mes projets perso à montrer (liens GitHub)" : "mes sorties ou massifs préférés")}`;
 });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
@@ -38,21 +38,21 @@ const spFig = $("#spFig"), spSvg = $("#spSvg");
 function drawSport() {
   const W = spFig.clientWidth, H = spFig.clientHeight; if (!W) return;
   const s = SP[sport], m = 16, fw = W - 2 * m, fh = H - 2 * m, X = x => m + x * fw, Y = y => m + y * fh;
-  let h = `<rect x="${m}" y="${m}" width="${fw}" height="${fh}" rx="10" fill="rgba(60,255,160,.05)" stroke="rgba(60,255,160,.45)" stroke-width="1.5"/>
-    <line x1="${W / 2}" y1="${m}" x2="${W / 2}" y2="${H - m}" stroke="rgba(60,255,160,.35)"/>`;
-  if (sport === "foot") h += `<circle cx="${W / 2}" cy="${H / 2}" r="${fh * .16}" fill="none" stroke="rgba(60,255,160,.35)"/>
-    <rect x="${m}" y="${Y(.25)}" width="${fw * .13}" height="${fh * .5}" fill="none" stroke="rgba(60,255,160,.35)"/><rect x="${W - m - fw * .13}" y="${Y(.25)}" width="${fw * .13}" height="${fh * .5}" fill="none" stroke="rgba(60,255,160,.35)"/>`;
-  else { const r1 = fh * .36, r2 = fh * .5; h += `<path d="M${W - m} ${H / 2 - r1} A ${r1} ${r1} 0 0 0 ${W - m} ${H / 2 + r1}" fill="rgba(60,255,160,.06)" stroke="rgba(60,255,160,.45)"/><path d="M${W - m} ${H / 2 - r2} A ${r2} ${r2} 0 0 0 ${W - m} ${H / 2 + r2}" fill="none" stroke="rgba(60,255,160,.3)" stroke-dasharray="6 6"/>
-    <path d="M${m} ${H / 2 - r1} A ${r1} ${r1} 0 0 1 ${m} ${H / 2 + r1}" fill="none" stroke="rgba(60,255,160,.35)"/>`; }
-  h += `<rect x="${W - m - 4}" y="${H / 2 - fh * .1}" width="8" height="${fh * .2}" rx="2" fill="#e6ecff"/>`;
-  s.opp.forEach(([x, y]) => { h += `<circle cx="${X(x)}" cy="${Y(y)}" r="11" fill="rgba(255,77,109,.15)" stroke="rgba(255,77,109,.6)"/>`; });
+  let h = `<rect x="${m}" y="${m}" width="${fw}" height="${fh}" rx="10" fill="rgba(23,138,76,.05)" stroke="rgba(23,138,76,.45)" stroke-width="1.5"/>
+    <line x1="${W / 2}" y1="${m}" x2="${W / 2}" y2="${H - m}" stroke="rgba(23,138,76,.35)"/>`;
+  if (sport === "foot") h += `<circle cx="${W / 2}" cy="${H / 2}" r="${fh * .16}" fill="none" stroke="rgba(23,138,76,.35)"/>
+    <rect x="${m}" y="${Y(.25)}" width="${fw * .13}" height="${fh * .5}" fill="none" stroke="rgba(23,138,76,.35)"/><rect x="${W - m - fw * .13}" y="${Y(.25)}" width="${fw * .13}" height="${fh * .5}" fill="none" stroke="rgba(23,138,76,.35)"/>`;
+  else { const r1 = fh * .36, r2 = fh * .5; h += `<path d="M${W - m} ${H / 2 - r1} A ${r1} ${r1} 0 0 0 ${W - m} ${H / 2 + r1}" fill="rgba(23,138,76,.06)" stroke="rgba(23,138,76,.45)"/><path d="M${W - m} ${H / 2 - r2} A ${r2} ${r2} 0 0 0 ${W - m} ${H / 2 + r2}" fill="none" stroke="rgba(23,138,76,.3)" stroke-dasharray="6 6"/>
+    <path d="M${m} ${H / 2 - r1} A ${r1} ${r1} 0 0 1 ${m} ${H / 2 + r1}" fill="none" stroke="rgba(23,138,76,.35)"/>`; }
+  h += `<rect x="${W - m - 4}" y="${H / 2 - fh * .1}" width="8" height="${fh * .2}" rx="2" fill="#1a2230"/>`;
+  s.opp.forEach(([x, y]) => { h += `<circle cx="${X(x)}" cy="${Y(y)}" r="11" fill="rgba(207,58,58,.15)" stroke="rgba(207,58,58,.6)"/>`; });
   s.players.forEach(([x, y], i) => {
     const on = i === spSel;
-    h += `<g class="hit" data-i="${i}" tabindex="0" role="button" aria-label="${VALUES[i][0]}"><circle cx="${X(x)}" cy="${Y(y)}" r="22" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="${on ? 16 : 13}" fill="${on ? "#3cffa0" : "#0a1a14"}" stroke="#3cffa0" stroke-width="2" style="filter:drop-shadow(0 0 ${on ? 12 : 5}px #3cffa0)"/>
-      <text x="${X(x)}" y="${Y(y) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${on ? "#02150c" : "#3cffa0"}">${i + 1}</text>
-      ${W > 420 ? `<text x="${X(x)}" y="${Y(y) + 32}" text-anchor="middle" font-size="12" font-weight="600" fill="#e6ecff" style="paint-order:stroke;stroke:#04070f;stroke-width:3px">${VALUES[i][0]}</text>` : ""}</g>`;
+    h += `<g class="hit" data-i="${i}" tabindex="0" role="button" aria-label="${VALUES[i][0]}"><circle cx="${X(x)}" cy="${Y(y)}" r="22" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="${on ? 16 : 13}" fill="${on ? "#178a4c" : "#0a1a14"}" stroke="#178a4c" stroke-width="2" style=""/>
+      <text x="${X(x)}" y="${Y(y) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${on ? "#ffffff" : "#178a4c"}">${i + 1}</text>
+      ${W > 420 ? `<text x="${X(x)}" y="${Y(y) + 32}" text-anchor="middle" font-size="12" font-weight="600" fill="#1a2230" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">${VALUES[i][0]}</text>` : ""}</g>`;
   });
-  if (ball) h += `<circle cx="${ball.x}" cy="${ball.y}" r="7" fill="#fff" style="filter:drop-shadow(0 0 8px #fff)"/>`;
+  if (ball) h += `<circle cx="${ball.x}" cy="${ball.y}" r="7" fill="#fff" style=""/>`;
   spSvg.innerHTML = h;
   $$(".hit", spSvg).forEach(g => { const f = () => { if (spBusy) return; showVal(+g.dataset.i); }; g.addEventListener("click", f); g.addEventListener("keydown", e => { if (e.key === "Enter") f(); }); });
 }
@@ -98,28 +98,28 @@ function jFrame(now) {
   if (W && inView(jFig)) {
     const cy = H / 2, x = reduce ? W / 2 + 60 : tx(now);
     let h = "";
-    for (let i = 0; i < 6; i++) h += `<line x1="0" y1="${(i + 1) * H / 7}" x2="${W}" y2="${(i + 1) * H / 7}" stroke="rgba(139,92,246,.08)"/>`;
-    h += `<text x="12" y="22" font-size="11" font-family="JetBrains Mono, monospace" fill="#8d98b8">votre écran</text><text x="${W - 12}" y="22" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace" fill="#8b5cf6">◌ ce que voit le serveur à l'arrivée du tir</text>`;
-    h += `<line x1="16" y1="${cy + 46}" x2="${W - 16}" y2="${cy + 46}" stroke="rgba(139,92,246,.3)"/>`;
+    for (let i = 0; i < 6; i++) h += `<line x1="0" y1="${(i + 1) * H / 7}" x2="${W}" y2="${(i + 1) * H / 7}" stroke="rgba(109,79,209,.08)"/>`;
+    h += `<text x="12" y="22" font-size="11" font-family="JetBrains Mono, monospace" fill="#556072">votre écran</text><text x="${W - 12}" y="22" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace" fill="#6d4fd1">◌ ce que voit le serveur à l'arrivée du tir</text>`;
+    h += `<line x1="16" y1="${cy + 46}" x2="${W - 16}" y2="${cy + 46}" stroke="rgba(109,79,209,.3)"/>`;
     const xs = tx(now + lat * 2);
-    if (!reduce) h += `<circle cx="${xs}" cy="${cy}" r="20" fill="none" stroke="#8b5cf6" stroke-dasharray="4 4" opacity=".8"/>`;
-    h += `<g><circle cx="${x}" cy="${cy}" r="20" fill="rgba(255,77,109,.2)" stroke="#ff4d6d" stroke-width="2"/><circle cx="${x}" cy="${cy}" r="9" fill="none" stroke="#ff4d6d"/><circle cx="${x}" cy="${cy}" r="2.5" fill="#ff4d6d"/></g>`;
-    h += `<g stroke="#e6ecff" stroke-width="1.6"><circle cx="${W / 2}" cy="${cy}" r="24" fill="none"/><line x1="${W / 2 - 34}" y1="${cy}" x2="${W / 2 - 14}" y2="${cy}"/><line x1="${W / 2 + 14}" y1="${cy}" x2="${W / 2 + 34}" y2="${cy}"/><line x1="${W / 2}" y1="${cy - 34}" x2="${W / 2}" y2="${cy - 14}"/><line x1="${W / 2}" y1="${cy + 14}" x2="${W / 2}" y2="${cy + 34}"/></g>`;
+    if (!reduce) h += `<circle cx="${xs}" cy="${cy}" r="20" fill="none" stroke="#6d4fd1" stroke-dasharray="4 4" opacity=".8"/>`;
+    h += `<g><circle cx="${x}" cy="${cy}" r="20" fill="rgba(207,58,58,.2)" stroke="#cf3a3a" stroke-width="2"/><circle cx="${x}" cy="${cy}" r="9" fill="none" stroke="#cf3a3a"/><circle cx="${x}" cy="${cy}" r="2.5" fill="#cf3a3a"/></g>`;
+    h += `<g stroke="#1a2230" stroke-width="1.6"><circle cx="${W / 2}" cy="${cy}" r="24" fill="none"/><line x1="${W / 2 - 34}" y1="${cy}" x2="${W / 2 - 14}" y2="${cy}"/><line x1="${W / 2 + 14}" y1="${cy}" x2="${W / 2 + 34}" y2="${cy}"/><line x1="${W / 2}" y1="${cy - 34}" x2="${W / 2}" y2="${cy - 14}"/><line x1="${W / 2}" y1="${cy + 14}" x2="${W / 2}" y2="${cy + 34}"/></g>`;
     fx = fx.filter(f => now - f.t < 900);
-    fx.forEach(f => { const k = (now - f.t) / 900; h += `<circle cx="${W / 2}" cy="${cy}" r="${24 + k * 40}" fill="none" stroke="${f.hitS ? "#3cffa0" : f.hitL ? "#ffb547" : "#ff4d6d"}" opacity="${1 - k}" stroke-width="2"/><text x="${W / 2}" y="${cy - 50 - k * 20}" text-anchor="middle" font-size="14" font-weight="700" fill="${f.hitS ? "#3cffa0" : f.hitL ? "#ffb547" : "#ff4d6d"}" opacity="${1 - k}">${f.hitS ? "validé" : f.hitL ? "refusé par le serveur" : "raté"}</text>`; });
+    fx.forEach(f => { const k = (now - f.t) / 900; h += `<circle cx="${W / 2}" cy="${cy}" r="${24 + k * 40}" fill="none" stroke="${f.hitS ? "#178a4c" : f.hitL ? "#b86e00" : "#cf3a3a"}" opacity="${1 - k}" stroke-width="2"/><text x="${W / 2}" y="${cy - 50 - k * 20}" text-anchor="middle" font-size="14" font-weight="700" fill="${f.hitS ? "#178a4c" : f.hitL ? "#b86e00" : "#cf3a3a"}" opacity="${1 - k}">${f.hitS ? "validé" : f.hitL ? "refusé par le serveur" : "raté"}</text>`; });
     jSvg.innerHTML = h;
   }
   requestAnimationFrame(jFrame);
 }
 requestAnimationFrame(jFrame);
 
-/* ================= Informatique : chaîne d'automatisation ================= */
+/* ================= Informatique : cycle de vie d'un projet ================= */
 const STAGES = [
-  ["Sites d'annonces", "Le point de départ : des pages d'annonces publiques que je consultais à la main, tous les jours."],
-  ["Script Python", "Un script récupère régulièrement les nouvelles annonces et en extrait les informations utiles. Il est pensé pour tourner en continu sur mon VPS (Linux)."],
-  ["Filtres", "Il ne garde que les annonces qui correspondent à mes critères (dates, lieu, profil). Le reste est ignoré."],
-  ["Telegram", "Les annonces retenues m'arrivent en notification sur Telegram, avec le lien direct."],
-  ["Moi", "Je ne lis que ce qui me concerne. Moins de tâches répétitives, plus de temps pour le reste : c'est tout l'intérêt d'automatiser."]
+  ["Besoin", "Tout part d'un besoin : ce que l'utilisateur veut faire, et pourquoi. Je pose les questions avant d'écrire la moindre ligne."],
+  ["Cahier des charges", "Je traduis le besoin en fonctionnalités, en contraintes et en critères d'acceptation, puis je découpe le travail en tâches."],
+  ["Développement", "Je construis par petites itérations : une fonctionnalité à la fois, testable rapidement."],
+  ["Tests", "Chaque livraison est vérifiée. Ce qui ne passe pas repart en correction : en rouge sur l'animation."],
+  ["Mise en ligne", "Ce qui est validé est déployé, documenté et suivi. Un projet ne s'arrête pas à la livraison."]
 ];
 const tFig = $("#tFig"), tSvg = $("#tSvg");
 let tSel = -1, flow = [], tLast = 0;
@@ -131,13 +131,13 @@ function tStatic() {
   const W = tFig.clientWidth; if (!W) return;
   const P = tPos(), v = W < 520;
   let h = "";
-  for (let i = 0; i < P.length - 1; i++) h += `<line x1="${P[i].x}" y1="${P[i].y}" x2="${P[i + 1].x}" y2="${P[i + 1].y}" stroke="rgba(34,229,255,.3)" stroke-width="2" stroke-dasharray="4 6"/>`;
+  for (let i = 0; i < P.length - 1; i++) h += `<line x1="${P[i].x}" y1="${P[i].y}" x2="${P[i + 1].x}" y2="${P[i + 1].y}" stroke="rgba(36,87,214,.3)" stroke-width="2" stroke-dasharray="4 6"/>`;
   h += `<g id="tPk"></g>`;
   P.forEach((p, i) => {
     const on = i === tSel;
-    h += `<g class="hit" data-i="${i}" tabindex="0" role="button" aria-label="${esc(STAGES[i][0])}"><circle cx="${p.x}" cy="${p.y}" r="${on ? 27 : 24}" fill="${on ? "#22e5ff" : "#06101e"}" stroke="#22e5ff" stroke-width="2" style="filter:drop-shadow(0 0 ${on ? 14 : 6}px #22e5ff)"/>
-      <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace" fill="${on ? "#02121a" : "#22e5ff"}" pointer-events="none">${i + 1}</text>
-      <text x="${v ? p.x + 36 : p.x}" y="${v ? p.y + 5 : p.y + 46}" text-anchor="${v ? "start" : "middle"}" font-size="12.5" font-weight="600" fill="#e6ecff">${esc(STAGES[i][0])}</text></g>`;
+    h += `<g class="hit" data-i="${i}" tabindex="0" role="button" aria-label="${esc(STAGES[i][0])}"><circle cx="${p.x}" cy="${p.y}" r="${on ? 27 : 24}" fill="${on ? "#2457d6" : "#ffffff"}" stroke="#2457d6" stroke-width="2" style=""/>
+      <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace" fill="${on ? "#ffffff" : "#2457d6"}" pointer-events="none">${i + 1}</text>
+      <text x="${v ? p.x + 36 : p.x}" y="${v ? p.y + 5 : p.y + 46}" text-anchor="${v ? "start" : "middle"}" font-size="12.5" font-weight="600" fill="#1a2230">${esc(STAGES[i][0])}</text></g>`;
   });
   tSvg.innerHTML = h;
 }
@@ -145,15 +145,15 @@ function tFrame(now) {
   const g = $("#tPk");
   if (g && inView(tFig)) {
     const P = tPos();
-    if (!reduce && now - tLast > 380) { tLast = now; flow.push({ s: 0, t: 0, keep: Math.random() < .3 }); }
+    if (!reduce && now - tLast > 380) { tLast = now; flow.push({ s: 0, t: 0, keep: Math.random() < .75 }); }
     let h = "";
     flow = flow.filter(f => {
       f.t += .018; if (f.t >= 1) { f.t = 0; f.s++; }
-      if (f.s === 2 && !f.keep && f.t > .35) return false;
+      if (f.s === 3 && !f.keep && f.t > .35) return false;
       if (f.s >= P.length - 1) return false;
       const a = P[f.s], b = P[f.s + 1], x = a.x + (b.x - a.x) * f.t, y = a.y + (b.y - a.y) * f.t;
-      const col = f.s >= 2 ? (f.keep ? "#3cffa0" : "#ff4d6d") : "#22e5ff";
-      h += `<rect x="${x - 6}" y="${y - 4}" width="12" height="8" rx="2" fill="${col}" style="filter:drop-shadow(0 0 5px ${col})"/>`;
+      const col = f.s >= 3 ? (f.keep ? "#178a4c" : "#cf3a3a") : "#2457d6";
+      h += `<rect x="${x - 6}" y="${y - 4}" width="12" height="8" rx="2" fill="${col}" style=""/>`;
       return true;
     });
     g.innerHTML = h;
@@ -182,20 +182,20 @@ STEPS[3][0] = peak;
 function drawM() {
   const W = mFig.clientWidth, H = mFig.clientHeight; if (!W) return;
   const top = 60, bot = H - 36, amin = 1100, amax = 2400, X = x => 20 + x * (W - 40), Y = a => bot - (a - amin) / (amax - amin) * (bot - top);
-  let d = "", h = `<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe8ff" stop-opacity=".35"/><stop offset="1" stop-color="#cfe8ff" stop-opacity="0"/></linearGradient></defs>`;
-  for (let i = 0; i < 40; i++) { const sx = (i * 97.3) % W, sy = (i * 53.7) % (H * .45); h += `<circle cx="${sx}" cy="${sy}" r="${i % 3 ? .8 : 1.3}" fill="#e6ecff" opacity="${.3 + (i % 4) * .12}"/>`; }
-  h += `<circle cx="${W * .84}" cy="${H * .16}" r="16" fill="#e6ecff" opacity=".9"/><circle cx="${W * .84 + 6}" cy="${H * .16 - 4}" r="14" fill="#05070d"/>`;
-  [[.55, .35, "rgba(139,92,246,.12)"], [.7, .55, "rgba(34,229,255,.08)"]].forEach(([hgt, o, c], k) => {
+  let d = "", h = `<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7396" stop-opacity=".35"/><stop offset="1" stop-color="#4f7396" stop-opacity="0"/></linearGradient></defs>`;
+  for (let i = 0; i < 40; i++) { const sx = (i * 97.3) % W, sy = (i * 53.7) % (H * .45); h += `<circle cx="${sx}" cy="${sy}" r="${i % 3 ? .8 : 1.3}" fill="#1a2230" opacity="${.3 + (i % 4) * .12}"/>`; }
+  h += `<circle cx="${W * .84}" cy="${H * .16}" r="16" fill="#1a2230" opacity=".9"/><circle cx="${W * .84 + 6}" cy="${H * .16 - 4}" r="14" fill="#f5f6f8"/>`;
+  [[.55, .35, "rgba(109,79,209,.12)"], [.7, .55, "rgba(36,87,214,.08)"]].forEach(([hgt, o, c], k) => {
     let p = `M0 ${H}`; for (let x = 0; x <= 1.0001; x += .02) p += ` L${x * W} ${H - hgt * H * (.5 + .5 * Math.abs(Math.sin(x * (5 + k * 3) + k)))}`; h += `<path d="${p} L${W} ${H}Z" fill="${c}"/>`;
   });
   for (let x = 0; x <= 1.0001; x += .005) d += `${x ? "L" : "M"}${X(x).toFixed(1)} ${Y(alt(x)).toFixed(1)} `;
-  h += `<path d="${d} L${X(1)} ${bot} L${X(0)} ${bot}Z" fill="url(#mg)"/><path d="${d}" fill="none" stroke="#cfe8ff" stroke-width="2.2" style="filter:drop-shadow(0 0 6px rgba(207,232,255,.6))"/>`;
+  h += `<path d="${d} L${X(1)} ${bot} L${X(0)} ${bot}Z" fill="url(#mg)"/><path d="${d}" fill="none" stroke="#4f7396" stroke-width="2.2" style=")"/>`;
   let done = ""; for (let x = 0; x <= mx; x += .005) done += `${x ? "L" : "M"}${X(x).toFixed(1)} ${Y(alt(x)).toFixed(1)} `;
-  h += `<path d="${done}" fill="none" stroke="#3cffa0" stroke-width="3"/>`;
-  STEPS.forEach(([x, t], i) => { const on = i === mStep; h += `<g><line x1="${X(x)}" y1="${Y(alt(x)) - 8}" x2="${X(x)}" y2="${Y(alt(x)) - 30}" stroke="${on ? "#3cffa0" : "rgba(207,232,255,.5)"}"/><circle cx="${X(x)}" cy="${Y(alt(x)) - 34}" r="${on ? 7 : 5}" fill="${on ? "#3cffa0" : "#05070d"}" stroke="${on ? "#3cffa0" : "#cfe8ff"}" stroke-width="2"/>${W > 480 || on ? `<text x="${Math.min(W - 50, Math.max(50, X(x)))}" y="${Y(alt(x)) - 48 - (i % 2 && W > 480 ? 14 : 0)}" text-anchor="middle" font-size="12" font-weight="600" fill="${on ? "#3cffa0" : "#cfe8ff"}">${t}</text>` : ""}</g>`; });
+  h += `<path d="${done}" fill="none" stroke="#178a4c" stroke-width="3"/>`;
+  STEPS.forEach(([x, t], i) => { const on = i === mStep; h += `<g><line x1="${X(x)}" y1="${Y(alt(x)) - 8}" x2="${X(x)}" y2="${Y(alt(x)) - 30}" stroke="${on ? "#178a4c" : "rgba(207,232,255,.5)"}"/><circle cx="${X(x)}" cy="${Y(alt(x)) - 34}" r="${on ? 7 : 5}" fill="${on ? "#178a4c" : "#f5f6f8"}" stroke="${on ? "#178a4c" : "#4f7396"}" stroke-width="2"/>${W > 480 || on ? `<text x="${Math.min(W - 50, Math.max(50, X(x)))}" y="${Y(alt(x)) - 48 - (i % 2 && W > 480 ? 14 : 0)}" text-anchor="middle" font-size="12" font-weight="600" fill="${on ? "#178a4c" : "#4f7396"}">${t}</text>` : ""}</g>`; });
   const hx = X(mx), hy = Y(alt(mx));
-  h += `<line x1="${hx}" y1="${hy}" x2="${hx}" y2="${bot}" stroke="rgba(60,255,160,.4)" stroke-dasharray="3 4"/><circle cx="${hx}" cy="${hy}" r="8" fill="#3cffa0" style="filter:drop-shadow(0 0 10px #3cffa0)"/>`;
-  h += `<text x="${Math.min(W - 70, Math.max(70, hx))}" y="${bot + 24}" text-anchor="middle" font-size="12" font-family="JetBrains Mono, monospace" fill="#8d98b8">${(mx * 12).toFixed(1)} km · ${Math.round(alt(mx))} m</text>`;
+  h += `<line x1="${hx}" y1="${hy}" x2="${hx}" y2="${bot}" stroke="rgba(23,138,76,.4)" stroke-dasharray="3 4"/><circle cx="${hx}" cy="${hy}" r="8" fill="#178a4c" style=""/>`;
+  h += `<text x="${Math.min(W - 70, Math.max(70, hx))}" y="${bot + 24}" text-anchor="middle" font-size="12" font-family="JetBrains Mono, monospace" fill="#556072">${(mx * 12).toFixed(1)} km · ${Math.round(alt(mx))} m</text>`;
   mSvg.innerHTML = h;
 }
 function mSet(x) {

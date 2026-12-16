@@ -43,15 +43,15 @@ function drawRadar() {
   const n = COMPETENCES.length, max = Math.max(...COMPETENCES.map(c => SAE.filter(s => s.comps.includes(c.id)).length), 1);
   const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
   let h = "";
-  for (let k = 1; k <= max; k++) h += `<polygon points="${COMPETENCES.map((_, i) => pt(i, R * k / max).join(",")).join(" ")}" fill="none" stroke="rgba(120,160,255,.14)"/>`;
+  for (let k = 1; k <= max; k++) h += `<polygon points="${COMPETENCES.map((_, i) => pt(i, R * k / max).join(",")).join(" ")}" fill="none" stroke="rgba(26,34,48,.14)"/>`;
   const vals = COMPETENCES.map((c, i) => pt(i, R * SAE.filter(s => s.comps.includes(c.id)).length / max));
-  h += `<polygon points="${vals.map(p => p.join(",")).join(" ")}" fill="rgba(34,229,255,.15)" stroke="#22e5ff" stroke-width="2" style="filter:drop-shadow(0 0 8px rgba(34,229,255,.6))"/>`;
+  h += `<polygon points="${vals.map(p => p.join(",")).join(" ")}" fill="rgba(36,87,214,.15)" stroke="#2457d6" stroke-width="2" style=")"/>`;
   COMPETENCES.forEach((c, i) => {
     const [x, y] = pt(i, R), [lx, ly] = pt(i, R + 26), cnt = SAE.filter(s => s.comps.includes(c.id)).length, on = c.id === cur;
-    h += `<g class="ax" data-c="${c.id}" tabindex="0" role="button" aria-label="${esc(c.name)} : ${cnt} preuves"><line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(120,160,255,.2)"/>
-      <circle cx="${vals[i][0]}" cy="${vals[i][1]}" r="${on ? 7 : 5}" fill="${on ? "#22e5ff" : "#0a1022"}" stroke="#22e5ff" stroke-width="2"/>
+    h += `<g class="ax" data-c="${c.id}" tabindex="0" role="button" aria-label="${esc(c.name)} : ${cnt} preuves"><line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(26,34,48,.2)"/>
+      <circle cx="${vals[i][0]}" cy="${vals[i][1]}" r="${on ? 7 : 5}" fill="${on ? "#2457d6" : "#ffffff"}" stroke="#2457d6" stroke-width="2"/>
       <circle cx="${lx}" cy="${ly}" r="24" fill="transparent"/>
-      <text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="13" font-weight="600" fill="${on ? "#22e5ff" : "#e6ecff"}">${c.code} · ${cnt}</text></g>`;
+      <text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="13" font-weight="600" fill="${on ? "#2457d6" : "#1a2230"}">${c.code} · ${cnt}</text></g>`;
   });
   rsvg.innerHTML = h;
   $$(".ax", rsvg).forEach(g => {
@@ -70,8 +70,8 @@ const sel = {};
 function gauge(n, max) {
   const R = 34, C = 2 * Math.PI * R, gap = 6, seg = C / max - gap;
   let h = `<svg viewBox="0 0 84 84" aria-hidden="true"><g transform="rotate(-90 42 42)">`;
-  for (let k = 0; k < max; k++) h += `<circle cx="42" cy="42" r="${R}" fill="none" stroke="${k < n ? "#22e5ff" : "rgba(120,160,255,.18)"}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${seg} ${C - seg}" stroke-dashoffset="${-k * (seg + gap)}" ${k < n ? 'style="filter:drop-shadow(0 0 5px #22e5ff)"' : ""}/>`;
-  return h + `</g><text x="42" y="48" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="600" fill="#e6ecff">N${n}</text></svg>`;
+  for (let k = 0; k < max; k++) h += `<circle cx="42" cy="42" r="${R}" fill="none" stroke="${k < n ? "#2457d6" : "rgba(26,34,48,.18)"}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${seg} ${C - seg}" stroke-dashoffset="${-k * (seg + gap)}" ${k < n ? 'style=""' : ""}/>`;
+  return h + `</g><text x="42" y="48" text-anchor="middle" font-family="Inter, Inter, sans-serif" font-size="20" font-weight="600" fill="#1a2230">N${n}</text></svg>`;
 }
 function detail(c) {
   const d = COMP_DETAIL[c.id]; if (!d) return "";
